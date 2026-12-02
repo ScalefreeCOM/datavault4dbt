@@ -31,6 +31,12 @@
 
 {%- set source_relation = ref(source_model) -%}
 
+{%- set source_cols = datavault4dbt.escape_column_names(source_cols) -%}
+{#- Without a hashdiff, the single payload column is used for deduplication and needs escaping too. -#}
+{%- if not has_hashdiff and dedup_column is not none -%}
+    {%- set dedup_column = datavault4dbt.escape_column_names(dedup_column) -%}
+{%- endif -%}
+
 {{ datavault4dbt.prepend_generated_by() }}
 
 WITH

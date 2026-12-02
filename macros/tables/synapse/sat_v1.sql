@@ -15,6 +15,8 @@
 
 {%- set source_columns_to_select = datavault4dbt.process_columns_to_select(all_columns, exclude) -%}
 
+{%- set source_columns_to_select = datavault4dbt.escape_column_names(source_columns_to_select) -%}
+
 {{ datavault4dbt.prepend_generated_by() }}
 
 WITH
