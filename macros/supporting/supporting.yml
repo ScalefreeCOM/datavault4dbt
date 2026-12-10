@@ -220,7 +220,7 @@ macros:
         type: bool
         description: >
           Whether to trim string values before hashing. Defaults to the global variable
-          'datavault4dbt.hashdiff_use_trim' for hashdiffs, or true for hashkeys.
+          'datavault4dbt.hashdiff_use_trim' for hashdiffs, or 'datavault4dbt.hashkey_use_trim' for hashkeys.
       - name: rtrim_hashdiff
         type: bool
         description: >

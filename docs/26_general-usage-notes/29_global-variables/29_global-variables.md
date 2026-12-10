@@ -52,6 +52,7 @@ All the following variables are **prefixed with `datavault4dbt`**.
 | hash_datatype                  | Stage | The datatype that hash columns should have. Needs to fit the output of the used hash algorithm. |
 | hashkey_input_case_sensitive   | Stage | Whether the input business keys for hashkey calculation should be case sensitive or not. |
 | hashdiff_input_case_sensitive  | Stage | Whether the input descriptive attributes for hashdiff calculation should be case sensitive or not. |
+| hashkey_use_trim               | Stage | Define the global default if hashkey input columns (business keys) should be wrapped with TRIM() or not. Defaults to true. Changing it changes existing hashkeys for business keys with leading or trailing whitespace, so Hubs, Links and their Satellites need a rehash or full refresh. Available from v2.5.0 |
 | hashdiff_use_trim              | Stage | Define the global default if hashdiff input columns should be wrapped with TRIM() or not. Defaults to true. Available from v1.16.0 |
 | hashdiff_use_rtrim             | Stage | Define the global default if trailing null-placeholder / concat-string padding should be right-trimmed from hashdiff inputs. Can be overwritten per hashdiff via `use_rtrim`. Defaults to false. Changing it changes existing hashdiffs. Available from v2.2.0 |
 | concat_string                  | Stage | The delimiter placed between columns when concatenating them prior to hashing. Defaults to `\|\|`. |

@@ -14,12 +14,13 @@
     {%- endif -%}
 
     {%- set global_hdiff_trim = var('datavault4dbt.hashdiff_use_trim', true) -%}
+    {%- set global_hkey_trim = var('datavault4dbt.hashkey_use_trim', true) -%}
 
     {%- if use_trim is none -%}
             {%- if is_hashdiff -%}
                 {%- set use_trim = global_hdiff_trim -%}
             {%- else -%}
-                {%- set use_trim = true -%}
+                {%- set use_trim = global_hkey_trim -%}
             {%- endif -%}
     {%- endif -%}
 
