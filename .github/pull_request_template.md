@@ -1,31 +1,46 @@
-# Description
+<!--
+PR title: type(scope): summary, for example "fix(exasol): type the NULLs of the disappeared hashkeys in eff_sat_v0".
+PRs are squash-merged, so the title becomes the commit message and the line in the release notes.
+Delete these comments and sections that do not apply.
+-->
 
-Please include a summary of the changes and the related issue and context.
+## Description
 
-Fixes #(issue)
+<!-- Problem: what fails, with the exact error or wrong output, and on which adapters.
+     Root cause: where in the code and why.
+     Change: what this PR does. -->
 
-## Type of change
+Fixes #
 
-Please delete options that are not relevant.
+<!-- Related PRs or issues, and anything noticed but deliberately left out of scope. -->
 
-- [ ] Bug fix (non-breaking change which fixes an issue)
-- [ ] New feature (non-breaking change which adds functionality)
-- [ ] Breaking change (fix or feature that would cause existing functionality to not work as expected)
-- [ ] This change requires a documentation update
+### Changes per adapter
 
-# How Has This Been Tested?
+<!-- Needed when more than one adapter is affected. List unchanged adapters and why they are unaffected. -->
 
-Please describe the tests that you ran to verify your changes. Provide instructions so we can reproduce.
+| Adapter | Change |
+|---------|--------|
+|         |        |
 
-- [ ] Tests you ran
+### Compatibility
 
-**Test Configuration**:
-* datavault4dbt-Version:
-* dbt-Version: _cloud/core, version number_
-* dbt-adapter-Version:
+- [ ] With default settings, existing models compile to the same SQL as before
+- [ ] Breaking change: <!-- what changes for existing users and what they have to do -->
 
-# Checklist:
+## How has this been tested?
 
-- [ ] I have performed a self-review of my code
-- [ ] I have commented my code, particularly in hard-to-understand areas
-- [ ] I have made corresponding changes to the documentation or included information that needs updates (e.g. in the Wiki)
+<!-- What you ran (compile, full refresh, incremental run, test project), on which adapters, and the result,
+     for example before/after error and PASS counts. Name what you did not verify. -->
+
+- datavault4dbt version: <!-- main @ <sha> + this PR -->
+- dbt version: <!-- Core or Fusion, version -->
+- Adapters and versions:
+
+## Checklist
+
+- [ ] All adapters with the same logic are changed, or the PR explains why not
+- [ ] Macro signature, adapter implementations, premium package call and macro `.yml` arguments match
+- [ ] Docs updated: `docs/` page, macro `.md` / `.yml`, "Available from vX.Y.Z" for new options
+- [ ] New global variables are in `dbt_project.yml` with a key for every adapter, and on the global variables page
+- [ ] `check_package.py` passes (see [CONTRIBUTING.md](https://github.com/ScalefreeCOM/datavault4dbt/blob/main/CONTRIBUTING.md)); remaining warnings are explained above
+- [ ] No client data, credentials or links to private resources
