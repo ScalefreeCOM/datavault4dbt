@@ -117,6 +117,11 @@
     {%- set escape_char_left  = var('escape_char_left',  '"') -%}
     {%- set escape_char_right = var('escape_char_right', '"') -%}
 
+    {#- Strip outer T-SQL bracket quoting while preserving brackets within identifiers. -#}
+    {%- set column = column | trim -%}
+    {%- if column.startswith('[') and column.endswith(']') -%}
+        {%- set column = column[1:-1] -%}
+    {%- endif -%}
     {%- set escaped_column_name = escape_char_left ~ column | replace(escape_char_left, '') | replace(escape_char_right, '') | trim ~ escape_char_right -%}
 
     {%- do return(escaped_column_name) -%}
@@ -173,6 +178,12 @@
     {%- set escape_char_left  = var('escape_char_left',  '"') -%}
     {%- set escape_char_right = var('escape_char_right', '"') -%}
 
+    {#- Strip enclosing T-SQL bracket quoting only (e.g. [From]), so such names are not double-escaped.
+        Brackets are removed only when they are both the first and last character; anything inside is kept as-is. -#}
+    {%- set column = column | trim -%}
+    {%- if column.startswith('[') and column.endswith(']') -%}
+        {%- set column = column[1:-1] -%}
+    {%- endif -%}
     {%- set escaped_column_name = escape_char_left ~ column | replace(escape_char_left, '') | replace(escape_char_right, '') | trim ~ escape_char_right -%}
 
     {% set set_casing = var('datavault4dbt.set_casing', none) %}
@@ -228,6 +239,12 @@
     {%- set escape_char_left  = var('escape_char_left',  '"') -%}
     {%- set escape_char_right = var('escape_char_right', '"') -%}
 
+    {#- Strip enclosing T-SQL bracket quoting only (e.g. [From]), so such names are not double-escaped.
+        Brackets are removed only when they are both the first and last character; anything inside is kept as-is. -#}
+    {%- set column = column | trim -%}
+    {%- if column.startswith('[') and column.endswith(']') -%}
+        {%- set column = column[1:-1] -%}
+    {%- endif -%}
     {%- set escaped_column_name = escape_char_left ~ column | replace(escape_char_left, '') | replace(escape_char_right, '') | trim ~ escape_char_right -%}
 
     {%- do return(escaped_column_name) -%}

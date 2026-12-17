@@ -34,6 +34,11 @@
 {% set src_ldts = datavault4dbt.escape_column_names(src_ldts) %}
 {% set src_rsrc = datavault4dbt.escape_column_names(src_rsrc) %}
 {% set parent_hashkey = datavault4dbt.escape_column_names(parent_hashkey) %}
+{%- set source_cols = datavault4dbt.escape_column_names(source_cols) -%}
+{#- Without a hashdiff, the single payload column is used for deduplication and needs escaping too. -#}
+{%- if not has_hashdiff and dedup_column is not none -%}
+    {%- set dedup_column = datavault4dbt.escape_column_names(dedup_column) -%}
+{%- endif -%}
 {%- if has_hashdiff %}{% set src_hashdiff = datavault4dbt.escape_column_names(src_hashdiff) %}{%- endif %}
 
 WITH

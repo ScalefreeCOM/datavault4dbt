@@ -30,6 +30,8 @@
 
 {%- set final_columns_to_select = [hashkey] + business_keys + [src_ldts] + [src_rsrc] + additional_columns  -%}
 
+{%- set final_columns_to_select = datavault4dbt.escape_column_names(final_columns_to_select) -%}
+
 {%- set hashkey = datavault4dbt.escape_column_names(hashkey) -%}
 {%- set business_keys = datavault4dbt.escape_column_names(business_keys) -%}
 {%- set src_ldts = datavault4dbt.escape_column_names(src_ldts) -%}
@@ -148,9 +150,9 @@ WITH
     src_new_{{ source_number }} AS (
 
         SELECT
-            {{ hk_column }} AS {{ hashkey }},
+            {{ datavault4dbt.escape_column_names(hk_column) }} AS {{ hashkey }},
             {% for bk in source_model['bk_columns'] -%}
-            {{ bk }} AS {{ business_keys[loop.index - 1] }},
+            {{ datavault4dbt.escape_column_names(bk) }} AS {{ business_keys[loop.index - 1] }},
             {% endfor -%}
 
             {% for col in additional_columns -%}
