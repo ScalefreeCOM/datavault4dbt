@@ -12,8 +12,8 @@ Global variables are the package's configuration surface. Users copy the `vars:`
 repository's `dbt_project.yml` into their own project, so every variable must work when it is **missing**
 from the user's project (older copies) and when it is set to a plain value or to an adapter-keyed dict.
 
-Reference PRs: #488 (`clocktick_unit`, adapter-keyed with reader macros), #497 / #507 (hash input
-datatypes), #522 (`hashdiff_use_rtrim`, a plain boolean).
+Existing examples: `clocktick_unit` (adapter-keyed, reader macro per adapter), the
+`hash_input_*_dtype` variables (adapter-keyed), `hashdiff_use_rtrim` (a plain boolean).
 
 ## 1. Choose the shape
 

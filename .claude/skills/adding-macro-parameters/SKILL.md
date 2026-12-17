@@ -9,8 +9,8 @@ metadata:
 # Adding a macro parameter
 
 A parameter touches up to seven places. Missing one is the most frequent reason for change requests and
-follow-up PRs (for example `pit.yml` was forgotten in #483 and fixed in #516). Work through the list in
-order and tick each item.
+follow-up PRs (a forgotten `.yml` entry or docs row is typical). Work through the list in order and tick
+each item.
 
 ## Checklist (example: new optional parameter `my_option` on `hub`)
 
@@ -56,7 +56,7 @@ order and tick each item.
 - Changing a default or removing a parameter is a breaking change: needs a major release, a PR section
   "Breaking change" with migration steps, and maintainer agreement in the issue first.
 - Stage options that are keys inside `hashed_columns` / `derived_columns` (for example
-  `overwrite_src_cols` from #474) follow the same rules: document them in `stage.sql`'s description,
+  `overwrite_src_cols`) follow the same rules: document them in `stage.sql`'s description,
   `stage.yml` and the staging docs page.
 
 ## Verify

@@ -1,7 +1,9 @@
 <!--
-PR title: type(scope): summary, for example "fix(exasol): type the NULLs of the disappeared hashkeys in eff_sat_v0".
+PR title: type(scope): summary, for example "fix(postgres): cast ghost record ldts to the default timestamp type".
 PRs are squash-merged, so the title becomes the commit message and the line in the release notes.
-Delete these comments and sections that do not apply.
+With a single commit, its subject becomes the squash title: give it the same format.
+Docs-only PRs: a good title and one or two sentences in "Description" are enough, delete the rest.
+Delete these comments and sections that do not apply, and keep the description in sync with the final diff.
 -->
 
 ## Description
@@ -16,7 +18,8 @@ Fixes #
 
 ### Changes per adapter
 
-<!-- Needed when more than one adapter is affected. List unchanged adapters and why they are unaffected. -->
+<!-- Only when more than one adapter is affected; delete for single-adapter changes.
+     List unchanged adapters and why they are unaffected. -->
 
 | Adapter | Change |
 |---------|--------|
@@ -35,6 +38,7 @@ Fixes #
 - datavault4dbt version: <!-- main @ <sha> + this PR -->
 - dbt version: <!-- Core or Fusion, version -->
 - Adapters and versions:
+- Regression case or companion change outside this repository needed: <!-- yes / no / unsure -->
 
 ## Checklist
 

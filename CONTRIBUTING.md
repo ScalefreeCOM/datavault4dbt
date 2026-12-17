@@ -52,7 +52,7 @@ humans alike; please read its "Golden rules" before your first PR.
    (needs PyYAML, which comes with dbt), then compile your change in a sandbox dbt project that installs
    your clone via `packages.yml` -> `- local: <path>`.
 7. **Open the PR** with a title in the form `type(scope): summary`, for example
-   `fix(exasol): type the NULLs of the disappeared hashkeys in eff_sat_v0`. PRs are squash-merged, so the
+   `fix(postgres): cast ghost record ldts to the default timestamp type`. PRs are squash-merged, so the
    title becomes the commit message and the line in the release notes. Fill in the PR template, including
    what you tested on which adapter.
 

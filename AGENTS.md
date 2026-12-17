@@ -151,10 +151,13 @@ State in the PR what you ran, on which adapter and versions, and what you did no
 - Types: `feat`, `fix`, `docs`, `refactor`, `chore`. Scope: the adapter (`snowflake`, `fabric/sqlserver`)
   or the area (`hash`, `stage`, `pit`, `eff_sat`, `rehashing`, `docs`).
 - **PR title = squash commit = release note line:** `type(scope): imperative summary`, e.g.
-  `fix(exasol): type the NULLs of the disappeared hashkeys in eff_sat_v0`. Docs-only PRs use `docs(<area>):`.
+  `fix(postgres): cast ghost record ldts to the default timestamp type`. Docs-only PRs use `docs(<area>):`.
 - Fill the PR template: problem with the exact error, root cause, change (a per-adapter table when several
   adapters change), compatibility, what is out of scope, `Fixes #<n>` written exactly like that, testing.
-- Open PRs as draft. Never push to `main`, never merge, never force-push someone else's branch.
+- Open the PR ready for review once validated (drafts are not reviewed here). Never push to `main`, never
+  merge, never force-push someone else's branch.
+- A PR with a single commit gets the commit subject as squash title: it follows the same title rule.
+- Keep the description in sync with the final diff after review rounds.
 - Answer every review comment (human or Copilot) inline: "Fixed in `<sha>`" or "Not changing because ...".
 - Details: skill `opening-datavault4dbt-pull-requests`.
 

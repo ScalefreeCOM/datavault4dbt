@@ -8,7 +8,7 @@ metadata:
 
 # Adding adapter support
 
-Adding an adapter is the largest change type (#519 added `fabricspark` with 68 files). Its risk is not the
+Adding an adapter is the largest change type (`fabricspark` touched almost 70 files). Its risk is not the
 SQL of the entities but the silent fallbacks: any dispatched macro without a variant for the new adapter
 falls back to `default__`, and many `default__` readers return BigQuery values.
 

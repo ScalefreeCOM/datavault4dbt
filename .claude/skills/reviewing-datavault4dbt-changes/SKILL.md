@@ -41,8 +41,9 @@ Run the static checker on the checked-out change:
    list), "Available from" versions.
 7. **Hygiene.** Commented-out code, unused variables, stale comments, debug logs, unrelated
    reformatting, tabs, CRLF, client data or private links.
-8. **PR text.** Title works as a release note line (`type(scope): summary`)? `Fixes #n` links? Testing
-   section says what was really run? Out-of-scope items named?
+8. **PR text.** Measure it against "What reviewers here look for" in the
+   `opening-datavault4dbt-pull-requests` skill: title works as a release note line, the description matches
+   the diff, `Fixes #n` links, the testing section says what was really run and what was not.
 
 ## 3. Report
 
