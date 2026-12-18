@@ -100,7 +100,7 @@ drafts in this repository do not get reviewed. Tell the user the PR URL.
 
 ## 5. Review comments and CI
 
-- Answer every comment in its thread:
+- Draft a reply for every comment and post it in its thread once the user agrees:
   - "Valid, fixed in `<short sha>`: <what changed>." or
   - "Not changing: <evidence>, e.g. pre-existing on `main`, out of scope, see <run>."
 - Copilot often repeats one finding for every adapter file: answer once, say it applies to all affected

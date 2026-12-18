@@ -27,8 +27,10 @@ docs/
 ```
 
 - Folder and file names: `NN_kebab-case`. The number of a folder is the number of its first page.
-- **`sidebar_position` equals the file's numeric prefix.** Numbers run through the whole tree; reuse the
-  pattern of the folder you add to.
+- **`sidebar_position` equals the file's numeric prefix.** Numbers increase within a section; the same
+  number can appear in different folders (`40_sqlserver` and `40_testing-a-data-vault` both exist).
+- **Adding a page:** append it at the end of its section with the next free number of that section. Never
+  renumber or rename existing files to make room.
 - A new folder needs `_category_.json` with `{"label": "<Sidebar label>"}`.
 - Images go to an `img/` folder next to the page and are linked as `./img/<file>`.
 
@@ -73,6 +75,12 @@ Intro paragraph, features list.
   `[rsrc_static Attribute](../../26_general-usage-notes/32_the-rsrc-static-attribute/32_the-rsrc-static-attribute.md)`.
   Links to the website use `https://www.datavault4dbt.com/documentation/<section>/<page>/` (number
   prefixes stripped).
+- **The site is built with Docusaurus, which can parse pages as MDX:** put Jinja, dicts and anything with
+  `{`, `}` or `<` inside backticks or code fences, never as plain text (also not in table cells).
+- Code fences use `jinja`, `sql` or `yaml`. Long optional examples go into `<details>` blocks, as on the
+  reference data pages.
+- Warnings that affect existing data (changed hash values, truncation, a needed full refresh or rehash)
+  go into a `:::warning` admonition and say what users have to do.
 - Example models use neutral names (`stage_account`, `hk_account_h`), call macros as
   `datavault4dbt.<macro>(...)`, and must be valid for the current signature.
 
@@ -85,7 +93,8 @@ for every user of the package.
 ## Verify
 
 - `sidebar_position` equals the file prefix, and every relative link points to an existing file.
-- Jinja in macro docs blocks is inside `{% raw %}`.
+- No `{`, `}` or `<` outside backticks, code fences or intended `<details>` blocks.
+- Jinja in macro docs blocks is inside `{% raw %}`; `dbt parse` passes.
 - Markdown tables render: pipes inside cells are escaped as `\|`.
 
 Docs-only PRs use the title `docs(<area>): <summary>`, for example `docs(pit): document mandatory_strategy`.

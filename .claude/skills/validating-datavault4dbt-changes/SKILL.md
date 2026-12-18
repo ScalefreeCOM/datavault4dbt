@@ -32,9 +32,7 @@ git diff --check origin/main...HEAD                      # trailing whitespace, 
 
 ## 2. Parse the Jinja (no database needed)
 
-In a dbt project that installs this clone with `packages.yml` -> `- local: <path>` (your own project, or
-the repository root, where `models/` and `packages.yml` are git-ignored and the profile is
-`datavault4dbt`):
+In a dbt project of your own that installs this clone with `packages.yml` -> `- local: <path>`:
 
 ```bash
 dbt deps && dbt parse
