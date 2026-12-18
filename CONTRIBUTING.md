@@ -47,10 +47,10 @@ humans alike; please read its "Golden rules" before your first PR.
    global variables in `dbt_project.yml` belong in the same PR.
 5. **Keep defaults stable.** With default settings, existing projects must compile to the same SQL.
    Anything else is a breaking change and must be marked as such.
-6. **Validate** before you push:
-   `python3 .claude/skills/validating-datavault4dbt-changes/scripts/check_package.py`
-   (needs PyYAML, which comes with dbt), then compile your change in a sandbox dbt project that installs
-   your clone via `packages.yml` -> `- local: <path>`.
+6. **Validate** before you push: compile your change in a sandbox dbt project that installs your clone via
+   `packages.yml` -> `- local: <path>` and compare the compiled SQL with `main`. The checklist in
+   [`.claude/skills/validating-datavault4dbt-changes/SKILL.md`](.claude/skills/validating-datavault4dbt-changes/SKILL.md)
+   lists what reviewers look at.
 7. **Open the PR** with a title in the form `type(scope): summary`, for example
    `fix(postgres): cast ghost record ldts to the default timestamp type`. PRs are squash-merged, so the
    title becomes the commit message and the line in the release notes. Fill in the PR template, including

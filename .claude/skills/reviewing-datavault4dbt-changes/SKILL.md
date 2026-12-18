@@ -20,8 +20,7 @@ gh pr checkout <n>          # only if the user agrees; otherwise review the diff
 git diff origin/main...HEAD # for a local branch
 ```
 
-Run the static checker on the checked-out change:
-`python3 .claude/skills/validating-datavault4dbt-changes/scripts/check_package.py`.
+Run the quick checks of the `validating-datavault4dbt-changes` skill on the change.
 
 ## 2. Check, in this order
 
@@ -31,8 +30,8 @@ Run the static checker on the checked-out change:
 2. **Parity.** Same logic in other adapters or code families (`databricks`/`fabricspark`,
    `fabric`/`sqlserver`/`synapse`, `postgres`/`redshift`) left unchanged without explanation? Does the PR
    claim adapters that are not in the diff?
-3. **Signatures.** Front end, `*_description`, parser call, premium call, dispatch call, every
-   implementation and `.yml` arguments agree (the checker's `signature`, `yml-args`, `premium`).
+3. **Signatures.** Top-level macro, `*_description`, parser call, premium call, dispatch call, every
+   implementation and `.yml` arguments agree.
 4. **Compatibility.** Defaults keep the previous output? Renamed or reordered parameters or variables?
    Hashing changes that alter stored values? If yes, is it declared as breaking with migration steps?
 5. **Fusion and unit tests.** Valid `.yml` types, static-analysis block kept, `this` handled as `none`
@@ -47,8 +46,7 @@ Run the static checker on the checked-out change:
 
 ## 3. Report
 
-Rank findings: **blocking** (wrong SQL, missing adapter, breaking change not declared, failed checker
-ERROR), **should fix** (missing docs, parity WARN without explanation, premium call), **nit** (style).
+Rank findings: **blocking** (wrong SQL, missing adapter, breaking change not declared), **should fix** (missing docs, missing adapter without explanation, premium call), **nit** (style).
 For each: file:line, what is wrong, a concrete failure scenario, and the suggested fix. Then a short
 summary and, if all is fine, say so plainly.
 

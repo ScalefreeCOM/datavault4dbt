@@ -46,5 +46,4 @@ Fixes #
 - [ ] Macro signature, adapter implementations, premium package call and macro `.yml` arguments match
 - [ ] Docs updated: `docs/` page, macro `.md` / `.yml`, "Available from vX.Y.Z" for new options
 - [ ] New global variables are in `dbt_project.yml` with a key for every adapter, and on the global variables page
-- [ ] `check_package.py` passes (see [CONTRIBUTING.md](https://github.com/ScalefreeCOM/datavault4dbt/blob/main/CONTRIBUTING.md)); remaining warnings are explained above
 - [ ] No client data, credentials or links to private resources

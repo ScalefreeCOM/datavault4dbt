@@ -11,20 +11,24 @@ This repository is the package itself: Jinja macros that generate SQL for 12 ada
 models, no seeds, no tests and no package dependencies in it. Your job here is technical: change macros
 correctly on every adapter, keep the public interface stable, and keep code, `.yml`, docs and PR in sync.
 
+**This is a public package.** Many companies run datavault4dbt in their production data warehouses, on
+every supported adapter. Weigh each change against all of them: prefer a clean, general implementation
+over a quick fix for one setup, add no project- or customer-specific logic, and treat anything that
+changes the output of existing models as a breaking change.
+
 ## Commands
 
 ```bash
-# static checks against origin/main (parity, signatures, .yml, Fusion types, docs); needs PyYAML (ships with dbt)
-python3 .claude/skills/validating-datavault4dbt-changes/scripts/check_package.py
-python3 .claude/skills/validating-datavault4dbt-changes/scripts/check_package.py --all   # whole package
+git diff --name-only origin/main...HEAD     # changed files: is every adapter with the same logic among them?
+grep -rn "macro [a-z]*__<macro>(" macros/   # all adapter implementations of a macro
 # compile in a sandbox dbt project whose packages.yml installs this clone: "- local: <path>"
 dbt deps && dbt compile -s <model>          # then diff target/compiled/ before and after the change
 ```
 
 ## Boundaries
 
-- **Always:** change every adapter with the same logic; run the static checks before a commit; report
-  only tests you actually ran and list unverified adapters as unverified.
+- **Always:** change every adapter with the same logic; validate before a commit; report only tests you
+  actually ran and list unverified adapters as unverified.
 - **Ask first:** pushing, opening or updating a PR, commenting on GitHub, changing a default or anything
   else that breaks existing projects, renaming paths under `docs/`.
 - **Never:** push to `main`, merge, add labels, read or print credential files (`profiles.yml`, `.env`),
@@ -43,23 +47,26 @@ These are the review checklist. Reviewers (human and Copilot) check every PR aga
 3. **Backward compatible defaults.** New parameters default to `none` or to the value that was hard-coded
    before, so compiled SQL with default settings stays identical. Anything else is a breaking change and
    must be labelled as such in the PR, with migration steps.
-4. **Signatures stay in sync.** A new parameter appears in: the top-level signature, its
+4. **Hash consistency.** Since v2.0.0 the same input produces the same hashkeys and hashdiffs on every
+   adapter. Changes to hashing keep that consistency and keep existing hash values; anything else is a
+   breaking change, because users would have to rehash their vault.
+5. **Signatures stay in sync.** A new parameter appears in: the top-level signature, its
    `*_description`, the `yaml_metadata_parser` call, the `datavault4dbt_premium_package.insert_metadata_*`
    call, the `adapter.dispatch(...)` call, every `<adapter>__` implementation and the `.yml` `arguments`.
-5. **dbt Fusion compatible.** `.yml` argument types are only `string`, `bool`, `integer`, `any`,
+6. **dbt Fusion compatible.** `.yml` argument types are only `string`, `bool`, `integer`, `any`,
    `relation`, `column`, `list[...]`, `dict[...]` (use `any` for "string or list"; never `boolean`,
    `dictionary`, `timestamp` or unions). Every top-level macro keeps the
    `get_static_analysis_config('<macro>')` block.
-6. **Package conventions.** Call package macros as `datavault4dbt.<macro>()`. Dispatch with
+7. **Package conventions.** Call package macros as `datavault4dbt.<macro>()`. Dispatch with
    `adapter.dispatch('<macro>', 'datavault4dbt')`. Adapter files under `macros/tables/<adapter>/` and
    `macros/staging/<adapter>/` hold exactly one macro. A new helper gets its own file named after it.
-7. **Unit-test safe.** Code that uses `this`, `run_query` or `load_relation` in incremental logic
+8. **Unit-test safe.** Code that uses `this`, `run_query` or `load_relation` in incremental logic
    handles `this is none` (raise a helpful error) and `this is string` (subquery fallback), as the
    existing table macros do.
-8. **Public repository hygiene.** No client names, real data, hostnames, account ids, credentials or links
+9. **Public repository hygiene.** No client names, real data, hostnames, account ids, credentials or links
    to private repositories or trackers in code, docs, commits, issues or PRs. Example data uses neutral
    names (`stg_customer`, `hk_customer_h`).
-9. **No clutter.** No commented-out code, unused variables, stale comments or debug output. Comments use
+10. **No clutter.** No commented-out code, unused variables, stale comments or debug output. Comments use
    Jinja `{# #}` so they do not end up in compiled SQL. Files use LF line endings (`.gitattributes`).
 
 ## Repository map
@@ -122,19 +129,14 @@ adapter fallback): `databricks` ↔ `fabricspark`; `fabric` ↔ `sqlserver` ↔ 
 - **`dbt_project.yml` `version:`** is not read by dbt Hub (it uses git tags). It must exist for dbt <= 1.4
   and is never changed in feature PRs; maintainers handle it at release time.
 
-Hot spots: hashing lives in `macros/supporting/hash*.sql` and `macros/staging/hash_columns.sql`;
-ghost records and timestamps in `ghost_record_per_datatype.sql`, `string_to_timestamp.sql` and the
-`*_of_all_times*.sql` readers; the Fusion list in `macros/supporting/fusion_static_analysis.sql` (plus the
-table in `docs/26_general-usage-notes/26_fusion-compatibility/`).
-
 ## Testing
 
 There is no test suite in this repository.
 
-1. Static checks (see "Commands").
-2. Compile a minimal model in a sandbox project and compare the compiled SQL before and after. The
-   repository root also works: `models/` and `packages.yml` are git-ignored, the profile is `datavault4dbt`.
-3. Maintainers run the integration tests on all adapters by adding the `testing` label to a PR. Scalefree
+1. Compile a minimal model in a sandbox project and compare the compiled SQL before and after (skill
+   `validating-datavault4dbt-changes`). The repository root also works: `models/` and `packages.yml` are
+   git-ignored, the profile is `datavault4dbt`.
+2. Maintainers run the integration tests on all adapters by adding the `testing` label to a PR. Scalefree
    team members with access to the internal test project are welcome to add a regression case there; it
    is not required.
 

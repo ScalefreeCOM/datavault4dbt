@@ -61,19 +61,20 @@ each item.
 
 ## Verify
 
+Compare the signature of every implementation with the top-level macro:
+
 ```bash
-python3 .claude/skills/validating-datavault4dbt-changes/scripts/check_package.py
+grep -rn "macro [a-z]*__<macro>(" macros/
 ```
 
-It reports, as ERROR, any implementation whose signature differs from the top-level macro, a dispatch call that
-does not pass the new parameter, and `.yml` arguments that differ from the signature; a premium call that
-differs is a WARN. Then compile a model with the parameter unset and set, on at least one adapter.
+All 12 must list the new parameter, and so must the dispatch call, the premium call and the `.yml`.
+Then compile a model with the parameter unset (SQL identical to `main`) and set, on at least one adapter.
 
 ## Common mistakes
 
 | Mistake | Correct |
 |---|---|
-| Parameter added to the top-level macro and to Snowflake only | All 12 implementations get it; the script flags the rest |
+| Parameter added to the top-level macro and to Snowflake only | All 12 implementations get it |
 | `type: boolean` / `type: string|list` in the `.yml` | `bool` / `any` |
 | New parameter inserted in the middle of the signature | Append at the end |
 | Default chosen to enable the new behavior | Default keeps the old behavior; users opt in |

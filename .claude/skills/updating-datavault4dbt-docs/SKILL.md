@@ -84,11 +84,8 @@ for every user of the package.
 
 ## Verify
 
-```bash
-python3 .claude/skills/validating-datavault4dbt-changes/scripts/check_package.py
-```
-
-It flags `sidebar_position` mismatches, relative links that do not resolve, and unescaped Jinja in docs
-blocks. Re-read the rendered Markdown table syntax (pipes in cells must be escaped as `\|`).
+- `sidebar_position` equals the file prefix, and every relative link points to an existing file.
+- Jinja in macro docs blocks is inside `{% raw %}`.
+- Markdown tables render: pipes inside cells are escaped as `\|`.
 
 Docs-only PRs use the title `docs(<area>): <summary>`, for example `docs(pit): document mandatory_strategy`.

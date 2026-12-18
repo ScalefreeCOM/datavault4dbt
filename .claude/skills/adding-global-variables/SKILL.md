@@ -58,7 +58,7 @@ hard-coded before, per adapter.
 
 ## 5. Verify
 
-- `check_package.py` warns when an adapter-keyed dict misses an adapter key.
+- An adapter-keyed dict has all 12 adapter keys.
 - Compile a model on at least one adapter with the variable unset (identical SQL to `main`), set to a plain
   value, and set to a dict.
 

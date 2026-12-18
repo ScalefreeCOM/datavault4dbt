@@ -42,7 +42,7 @@ on `default__` (write down why).
 
 - `dbt_project.yml`: add a `<new>` key to **every** adapter-keyed dict (`hash_input_*_dtype`,
   `first_day_of_week`, `beginning_of_all_times*`, `end_of_all_times*`, `timestamp_format`, `date_format`,
-  `*_default_dtype`, `clocktick_unit`). `check_package.py` lists the dicts that still miss the key.
+  `*_default_dtype`, `clocktick_unit`). `grep -n "bigquery" dbt_project.yml` lists them.
 - `macros/supporting/fusion_static_analysis.sql`: add the macros that fail Fusion's static analysis on the
   new adapter, and the column in the Fusion docs table.
 
@@ -57,7 +57,7 @@ on `default__` (write down why).
 
 ## 6. Verify
 
-- `check_package.py --all` shows no dispatch gaps and no missing dict keys for the new adapter.
+- The inventory from step 2 is fully covered, and every adapter-keyed dict has the new key.
 - Build the complete test project of a sandbox on the new adapter: full refresh, then an incremental run,
   both with default variables. Report PASS/ERROR counts and adapter versions in the PR.
 - Ask a maintainer to add the adapter to the CI test matrix.

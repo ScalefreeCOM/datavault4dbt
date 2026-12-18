@@ -64,6 +64,9 @@ The templates use placeholders (`[EXPRESSION]`, `[QUOTE]`, `[NULL_PLACEHOLDER_ST
 Adapter differences live in the `<adapter>__` variants in `hash.sql`, `hash_standardization.sql`,
 `hash_default_values.sql` and `hash_method.sql`.
 
+Since v2.0.0 the hash standardization is unified, so the same input yields the same hash on every adapter.
+A change to one adapter's variant must keep it identical to the others.
+
 **Any change to hashing changes stored hash values** unless it is behind a new option whose default keeps
 the old output. Users would have to rehash (`macros/rehashing/`, `docs/26_general-usage-notes/41_rehashing/`).
 Treat it as breaking unless you can show byte-identical compiled SQL with default settings.
