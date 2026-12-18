@@ -4,7 +4,7 @@ Technical map of the machinery behind the public macros. Read the referenced fil
 anything in it; this page tells you where to look and what depends on what.
 
 Contents: parameter parsing · source models · incremental loading and high-water marks · hashing ·
-ghost records and timestamps · global-variable readers · Fusion · premium package hook · rehashing
+ghost records and timestamps · global-variable readers · dbt v2 static analysis · premium package hook · rehashing
 
 ## Parameter parsing (`macros/internal/metadata_processing/yaml_metadata_parser.sql`)
 
@@ -94,11 +94,14 @@ Three patterns exist; pick the one the surrounding code uses:
    `<adapter>__` variant accepts a plain value or an adapter-keyed dict, picks its own key, and warns plus
    falls back to a hard-coded default when the key is missing. Template: `macros/supporting/clocktick_unit.sql`.
 
-## Fusion
+## dbt v2 static analysis
+
+dbt v2 is the former dbt Fusion engine (renamed in September 2026); dbt v1 is dbt Core 1.x. Both are
+supported. The `static_analysis` config only exists in dbt v2; dbt v1 ignores it.
 
 `get_static_analysis_config(macro_name)` (`macros/supporting/fusion_static_analysis.sql`) returns `'off'`
 for listed macro/adapter pairs when `datavault4dbt.enable_static_analysis_overwrite` is true; the top-level macro
-then emits `{{ config(static_analysis='off') }}`. `require-dbt-version` allows `<3.0.0` for Fusion.
+then emits `{{ config(static_analysis='off') }}`. `require-dbt-version` allows `<3.0.0` for dbt v2.
 
 ## Premium package hook
 

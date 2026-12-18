@@ -34,7 +34,7 @@ each item.
 6. **All implementations:** add `my_option` to the signature of every `<adapter>__hub` (12 files, including
    `default__hub` in `macros/tables/bigquery/hub.sql`) and implement the behavior in each. If an adapter
    cannot support it, raise `exceptions.raise_compiler_error` when it is set there and document that.
-7. **`macros/tables/hub.yml`:** add an `arguments` entry with a Fusion-valid type
+7. **`macros/tables/hub.yml`:** add an `arguments` entry with a type that dbt v2 accepts
    (`string`, `bool`, `integer`, `any`, `relation`, `column`, `list[...]`, `dict[...]`):
    ```yaml
    - name: my_option

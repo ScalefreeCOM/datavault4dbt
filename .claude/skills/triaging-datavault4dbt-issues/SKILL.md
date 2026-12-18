@@ -17,7 +17,7 @@ and what the fix scope is. Do not start coding before the diagnosis is confirmed
 gh issue view <n> --comments
 ```
 
-Extract: macro, adapter (`target.type`), dbt Core or Fusion and versions, datavault4dbt version, the
+Extract: macro, adapter (`target.type`), dbt v1 or dbt v2 (formerly Fusion) and versions, datavault4dbt version, the
 model call (parameters or `yaml_metadata`), the error or the wrong output. If the report lacks what is
 needed to reproduce (the bug template asks for model SQL, compiled SQL, error and logs), draft a short
 request for exactly the missing pieces and show it to the user instead of guessing.

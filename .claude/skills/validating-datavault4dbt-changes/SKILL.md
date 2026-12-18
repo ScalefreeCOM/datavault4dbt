@@ -1,6 +1,6 @@
 ---
 name: validating-datavault4dbt-changes
-description: Validates a change to the datavault4dbt package source before commit or PR - parses the Jinja with dbt parse, checks adapter parity, signatures against the macro .yml, Fusion-valid yml types and adapter keys with a few git and grep commands, optionally compiles on an available adapter, and walks the golden-rules checklist. Use when working in the datavault4dbt source repository and you are about to commit, push or open a pull request, or after addressing review comments. Not for testing a user's Data Vault models.
+description: Validates a change to the datavault4dbt package source before commit or PR - parses the Jinja with dbt parse, checks adapter parity, signatures against the macro .yml, yml types valid for dbt v2 and adapter keys with a few git and grep commands, optionally compiles on an available adapter, and walks the golden-rules checklist. Use when working in the datavault4dbt source repository and you are about to commit, push or open a pull request, or after addressing review comments. Not for testing a user's Data Vault models.
 metadata:
   author: scalefree
   audience: contributors

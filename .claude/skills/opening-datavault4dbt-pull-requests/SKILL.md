@@ -20,7 +20,7 @@ These qualities go together with PRs that were merged quickly without extra revi
 is what reviewers ask about, or what led to follow-up PRs and closed PRs.
 
 1. **A title that says what users get**, in `type(scope): summary` form.
-2. **The exact problem**: error text, adapter, conditions (Fusion, a database version, a setting).
+2. **The exact problem**: error text, adapter, conditions (dbt v1 or v2, a database version, a setting).
    A PR without a way to see the problem gets asked for an example model and compiled SQL, or is closed
    as not reproducible.
 3. **The root cause**: file, macro or CTE, and why it fails. Without it, reviewers ask "why".

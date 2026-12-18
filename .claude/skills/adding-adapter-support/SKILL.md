@@ -1,6 +1,6 @@
 ---
 name: adding-adapter-support
-description: Adds support for a new database adapter to the datavault4dbt package source by copying the closest existing adapter and adapting every dispatched macro - table and stage implementations, rehashing, global-variable readers, hashing variants, adapter-keyed defaults in dbt_project.yml, Fusion settings, .yml entries, docs and README. Use when working in the datavault4dbt source repository on a new adapter or on an adapter that lacks implementations. Not for configuring datavault4dbt for a warehouse in a user's project.
+description: Adds support for a new database adapter to the datavault4dbt package source by copying the closest existing adapter and adapting every dispatched macro - table and stage implementations, rehashing, global-variable readers, hashing variants, adapter-keyed defaults in dbt_project.yml, dbt v2 static-analysis settings, .yml entries, docs and README. Use when working in the datavault4dbt source repository on a new adapter or on an adapter that lacks implementations. Not for configuring datavault4dbt for a warehouse in a user's project.
 metadata:
   author: scalefree
   audience: contributors
@@ -43,8 +43,8 @@ on `default__` (write down why).
 - `dbt_project.yml`: add a `<new>` key to **every** adapter-keyed dict (`hash_input_*_dtype`,
   `first_day_of_week`, `beginning_of_all_times*`, `end_of_all_times*`, `timestamp_format`, `date_format`,
   `*_default_dtype`, `clocktick_unit`). `grep -n "bigquery" dbt_project.yml` lists them.
-- `macros/supporting/fusion_static_analysis.sql`: add the macros that fail Fusion's static analysis on the
-  new adapter, and the column in the Fusion docs table.
+- `macros/supporting/fusion_static_analysis.sql`: add the macros that fail dbt v2's static analysis on the
+  new adapter, and the column in the table on the Fusion compatibility docs page.
 
 ## 5. Documentation
 

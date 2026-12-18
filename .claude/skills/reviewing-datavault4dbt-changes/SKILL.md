@@ -1,6 +1,6 @@
 ---
 name: reviewing-datavault4dbt-changes
-description: Reviews a diff or pull request against the datavault4dbt package conventions - adapter parity, signature and .yml consistency, premium package call, backward compatible defaults, Fusion compatibility, unit-test safety, docs completeness, clutter, PR title and description quality - and reports findings ranked by severity. Use when working in the datavault4dbt source repository and asked to review a PR, a branch or local changes to macros or docs. Not for reviewing a user's Data Vault models.
+description: Reviews a diff or pull request against the datavault4dbt package conventions - adapter parity, signature and .yml consistency, premium package call, backward compatible defaults, dbt v2 compatibility, unit-test safety, docs completeness, clutter, PR title and description quality - and reports findings ranked by severity. Use when working in the datavault4dbt source repository and asked to review a PR, a branch or local changes to macros or docs. Not for reviewing a user's Data Vault models.
 metadata:
   author: scalefree
   audience: contributors
@@ -34,7 +34,7 @@ Run the quick checks of the `validating-datavault4dbt-changes` skill on the chan
    implementation and `.yml` arguments agree.
 4. **Compatibility.** Defaults keep the previous output? Renamed or reordered parameters or variables?
    Hashing changes that alter stored values? If yes, is it declared as breaking with migration steps?
-5. **Fusion and unit tests.** Valid `.yml` types, static-analysis block kept, new or changed
+5. **dbt v2 and unit tests.** Valid `.yml` types, static-analysis block kept, new or changed
    `is_incremental()` logic that reads the target handles `this` as `none` and as string.
 6. **Docs.** `docs/` page, `.md` docs block, `.yml` descriptions, global variables page, README (adapter
    list), "Available from" versions.

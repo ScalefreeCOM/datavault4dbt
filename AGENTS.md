@@ -54,10 +54,10 @@ These are the review checklist. Reviewers (human and Copilot) check every PR aga
 5. **Signatures stay in sync.** A new parameter appears in: the top-level signature, its
    `*_description`, the `yaml_metadata_parser` call, the `datavault4dbt_premium_package.insert_metadata_*`
    call, the `adapter.dispatch(...)` call, every `<adapter>__` implementation and the `.yml` `arguments`.
-6. **dbt Fusion compatible.** `.yml` argument types are only `string`, `bool`, `integer`, `any`,
-   `relation`, `column`, `list[...]`, `dict[...]` (use `any` for "string or list"; never `boolean`,
-   `dictionary`, `timestamp` or unions). Every top-level macro keeps the
-   `get_static_analysis_config('<macro>')` block.
+6. **dbt v1 and dbt v2 compatible.** The package supports dbt v1 (dbt Core 1.x) and dbt v2 (formerly
+   dbt Fusion). `.yml` argument types are only `string`, `bool`, `integer`, `any`, `relation`, `column`,
+   `list[...]`, `dict[...]` (use `any` for "string or list"; never `boolean`, `dictionary`, `timestamp`
+   or unions). Every top-level macro keeps the `get_static_analysis_config('<macro>')` block.
 7. **Package conventions.** Call package macros as `datavault4dbt.<macro>()`. Dispatch with
    `adapter.dispatch('<macro>', 'datavault4dbt')`. Adapter files under `macros/tables/<adapter>/` and
    `macros/staging/<adapter>/` hold exactly one macro. A new helper gets its own file named after it.
@@ -105,7 +105,7 @@ datavault4dbt.hub(yaml_metadata=..., hashkey=..., ...)          macros/tables/hu
   │    a value inside yaml_metadata wins over the explicit argument; missing required -> compiler error
   │    that prints the parameter's *_description
   ├─ replace_standard(src_ldts, 'datavault4dbt.ldts_alias', 'ldts')   defaults from global variables
-  ├─ get_static_analysis_config('hub') -> config(static_analysis='off')   Fusion
+  ├─ get_static_analysis_config('hub') -> config(static_analysis='off')   dbt v2
   ├─ if var('datavault4dbt.use_premium_package'): datavault4dbt_premium_package.insert_metadata_hub(...)
   └─ adapter.dispatch('hub', 'datavault4dbt')(hashkey=..., ...)    keyword arguments, no yaml_metadata
        └─ <adapter>__hub(...)   macros/tables/<adapter>/hub.sql: builds a WITH ... CTE chain,
@@ -140,7 +140,7 @@ There is no test suite in this repository.
 2. **If you have access to an adapter:** compile or build a minimal model in that project and compare
    the compiled SQL before and after. No separate sandbox project is required.
 3. **In the PR:** ask a maintainer for a test run. Maintainers add the `testing` label, which runs the
-   integration tests on all adapters (dbt Core, and dbt Fusion where available); a bot posts a combined
+   integration tests on all adapters (dbt v1, and dbt v2 where available); a bot posts a combined
    result and one result per adapter (⚠️ means "not run", not "failed"). Failures on adapters you did not
    touch can be known issues: ask instead of guessing. Scalefree team members can add a regression case
    to the internal test project (see the internal documentation); it is not required for a PR.
