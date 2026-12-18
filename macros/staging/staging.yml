@@ -38,7 +38,7 @@ macros:
         type: relation
         description: The dbt relation of the referenced object, resolved from ref_model or src_name/src_table.
       - name: escape
-        type: boolean
+        type: bool
         description: Whether the column names of the SELECT DISTINCT are escaped. Set by the adapters that escape identifiers.
 
   - name: derive_columns
