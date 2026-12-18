@@ -62,18 +62,21 @@ All the following variables are **prefixed with `datavault4dbt`**.
 | null_placeholder_string_replacement | Stage | Token substituted for any occurrence of `null_placeholder_string` found *inside* the input data. Defaults to `dv4dbt-null-replacement`. |
 | hash_input_attribute_dtype     | Stage | A mapping dictionary that defines, per database adapter, the datatype that a **single input column** is casted to inside `attribute_standardise`, before concatenation. Advanced. On T-SQL adapters a bounded value here also bounds the total payload, see the warning below. Leave at the default unless you have measured. |
 | hash_input_concat_dtype        | Stage | A mapping dictionary that defines, per database adapter, the datatype that the **fully concatenated payload** is casted to inside `concattenated_standardise`, before it is hashed. This is the variable to shorten if you want the performance benefit. |
+| hash_input_multi_active_concat_dtype | Stage | A mapping dictionary that defines, per database adapter, the datatype that the **payload of one record of a Multi Active group** is casted to inside `multi_active_concattenated_standardise`, before the group is aggregated and hashed. Defaults to the same values as `hash_input_concat_dtype`. |
 
 
-Multi Active Satellites are excluded from `hash_input_concat_dtype`: `multi_active_concattenated_standardise` keeps its hardcoded datatype, so their aggregated payload can never overflow `STRING_AGG`. They are **not** excluded from `hash_input_attribute_dtype`, which is shared with all other entities and applies per column, so a Multi Active Satellite needs the same width check as a regular Satellite.
+Multi Active Satellites have their own variable rather than sharing `hash_input_concat_dtype`, because their payload is aggregated across all active records of one group before it is hashed. A width that is comfortable for a regular Satellite is exceeded there by a factor of however many active records a group has, so shortening `hash_input_concat_dtype` for the performance benefit must not silently break your Multi Active hashes. `hash_input_attribute_dtype` is shared with all other entities and applies per column, so a Multi Active Satellite needs the same width check as a regular Satellite there.
 
 :::warning
-Shortening `hash_input_attribute_dtype` or `hash_input_concat_dtype` below the actual length of your hash input truncates that input silently on most adapters. Truncated input produces different hash values, and two rows that only differ behind the truncation point collapse into the same hashkey or hashdiff. Only lower these values if you are certain that your concatenated input stays below the chosen limit, and treat any later change as a full reload of the affected entities.
+Shortening any of the three below the actual length of your hash input truncates that input silently on most adapters. Truncated input produces different hash values, and two rows that only differ behind the truncation point collapse into the same hashkey or hashdiff. Only lower these values if you are certain that your concatenated input stays below the chosen limit, and treat any later change as a full reload of the affected entities.
 :::
 
 :::danger
 On **sqlserver**, **synapse** and **fabric** the columns are joined with `CONCAT()` / `CONCAT_WS()`, and those functions derive their own maximum length from their arguments: the result is capped at 8000 characters unless at least one argument is an unbounded type. A bounded `hash_input_attribute_dtype` therefore bounds your **total** hash input, not the single column it is named after, and the later cast of the concatenated payload cannot recover what was already dropped.
 
 The safe per-column bound on those adapters is roughly `8000 / number_of_columns_in_the_hash`, not 8000. Twenty columns of 500 characters already exceed the limit, even though every column is far inside its own. Leave `hash_input_attribute_dtype` at its default unless you have measured the concatenated length of your widest entity, and re-measure whenever you add a column.
+
+`STRING_AGG()` behaves the same way: it derives its return type from its argument, so a bounded `hash_input_multi_active_concat_dtype` bounds the aggregate over the whole Multi Active group, not the single record it is applied to. On those adapters the aggregate does not truncate but raises an error once it exceeds 8000 bytes.
 :::
 
 ### STAGE CONFIGURATION
@@ -104,6 +107,54 @@ The safe per-column bound on those adapters is roughly `8000 / number_of_columns
 | rsrc_default_dtype             | Stage                         | The default datatype that should be used for the two variables above. |
 | stg_default_dtype              | Record Tracking Satellite     | The default datatype for the `stg_alias` column inside a record tracking satellite. |
 | derived_columns_default_dtype  | Stage                         | The default datatype for derived columns, if no other datatype can be detected automatically. |
+
+### CLOCKTICK CONFIGURATION
+
+The clocktick is the time that is subtracted from the ldts of the next record to calculate the ledts of a record.
+
+| Name                           | Usage                                  | Explanation |
+|--------------------------------|----------------------------------------|-------------|
+| clocktick_unit                 | sat_v1, ref_sat_v1, ma_sat_v1, pit     | The time unit of the clocktick. Takes one string for all adapters, or a dictionary with the adapter name as key. Write the keys in lowercase, for example `sqlserver`. |
+| clocktick_step_size            | sat_v1, ref_sat_v1, ma_sat_v1, pit     | How many units of `clocktick_unit` are subtracted. Takes one value for all adapters, or a dictionary with the adapter name as key. Must be a positive integer. If it is not set, or the dictionary has no key for the adapter, the adapter default below applies. |
+
+Default clocktick per adapter:
+
+| Adapter                                                                           | Unit        | Step size | Subtracted |
+|-----------------------------------------------------------------------------------|-------------|-----------|------------|
+| BigQuery, Databricks, Fabric, FabricSpark, Oracle, Postgres, Redshift, Snowflake  | MICROSECOND | 1         | 1 µs       |
+| Exasol, Trino                                                                     | MILLISECOND | 1         | 1 ms       |
+| SQL Server, Synapse                                                               | NANOSECOND  | 100       | 100 ns     |
+
+Set the clocktick to the precision of your ldts data type (see `timestamp_default_dtype`). For example, for an ldts of type `datetime2(0)`, set `clocktick_unit: SECOND`.
+
+- **Clocktick smaller than the ldts precision:** the database rounds the subtraction away. The ledts then equals the ldts of the next record, and two records are valid at the same point in time.
+- **Clocktick larger than the ldts precision:** a gap opens between two records. If two loads are closer together than one clocktick, the ledts of the first record is earlier than its own ldts.
+
+Example for a project that loads with second precision on Snowflake and SQL Server:
+
+```yaml
+vars:
+  datavault4dbt.clocktick_unit: {"snowflake": "SECOND", "sqlserver": "SECOND"}
+  datavault4dbt.clocktick_step_size: {"snowflake": 1, "sqlserver": 1}
+```
+
+Set `clocktick_step_size` per adapter when `clocktick_unit` differs per adapter. A single value applies to all adapters, also to those that use their default unit: on SQL Server and Synapse that is NANOSECOND, which needs a step size of at least 100, so a single step size of 1 fails to compile there.
+
+Supported units per adapter:
+
+| Adapter                    | Supported units                                         | Notes |
+|----------------------------|---------------------------------------------------------|-------|
+| BigQuery                   | MICROSECOND, MILLISECOND, SECOND, MINUTE, HOUR, DAY     | |
+| Databricks, FabricSpark    | MICROSECOND, MILLISECOND, SECOND, MINUTE, HOUR, DAY     | |
+| Exasol                     | MICROSECOND, MILLISECOND, SECOND, MINUTE, HOUR, DAY     | Other units fail at compile time. The default ldts type `TIMESTAMP(3) WITH LOCAL TIME ZONE` stores milliseconds, and Exasol before 8.32 handles at most 3 decimal places in `ADD_SECONDS`. A MICROSECOND clocktick then rounds down to zero. |
+| Fabric, SQL Server, Synapse| NANOSECOND, MICROSECOND, MILLISECOND, SECOND, MINUTE, HOUR, DAY | The abbreviations of T-SQL `DATEADD` (for example `ns`, `mcs`, `ms`) count as the full unit names. SQL Server and Synapse store at most 100 ns, Fabric at most 1 µs. With NANOSECOND, the step size must be at least 100 (SQL Server, Synapse) or 1000 (Fabric), otherwise compilation fails. If the step size is not set, these minimums are the defaults. |
+| Oracle                     | MICROSECOND, MILLISECOND, SECOND, MINUTE, HOUR, DAY     | Other units fail at compile time. |
+| Postgres                   | MICROSECOND, MILLISECOND, SECOND, MINUTE, HOUR, DAY     | |
+| Redshift                   | MICROSECOND, MILLISECOND, SECOND, MINUTE, HOUR, DAY     | Other units fail at compile time. |
+| Snowflake                  | NANOSECOND, MICROSECOND, MILLISECOND, SECOND, MINUTE, HOUR, DAY | |
+| Trino                      | MILLISECOND, SECOND, MINUTE, HOUR, DAY                  | Trino's `date_add` has no MICROSECOND or NANOSECOND unit. |
+
+On all adapters except Exasol, Oracle and Redshift, the database checks the unit when the model runs, not dbt at compile time.
 
 ### DATATYPE SPECIFIC DEFAULT VALUES
 
