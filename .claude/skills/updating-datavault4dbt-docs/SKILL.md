@@ -8,9 +8,15 @@ metadata:
 
 # Updating the docs
 
-`docs/` is the source of www.datavault4dbt.com/documentation. `.github/workflows/send_to_docs.yml` copies
-it to the website repository on every push to `main` that touches `docs/**` and on every release tag.
-Whatever is merged is published; there is no separate review step.
+`docs/` is the source of www.datavault4dbt.com/documentation, a versioned Docusaurus 3 site.
+`.github/workflows/send_to_docs.yml` copies it to the site on every push to `main` that touches `docs/**`
+and on every release tag:
+
+- Merged docs go live right away as the current (unreleased) version. There is no separate docs review.
+- A release tag freezes the docs as version `vX.Y`, which is what most users read. That is why new
+  options need "Available from vX.Y.Z".
+- **The site build fails on a broken link** (relative `.md` links and site links are checked), and pages
+  are parsed as MDX. Either error stops the docs deployment after your merge.
 
 The user-facing agent skills repository links to paths under `docs/`. **Do not rename or move existing
 docs files or folders** unless the issue asks for it; if you must, say so in the PR.
@@ -75,7 +81,7 @@ Intro paragraph, features list.
   `[rsrc_static Attribute](../../26_general-usage-notes/32_the-rsrc-static-attribute/32_the-rsrc-static-attribute.md)`.
   Links to the website use `https://www.datavault4dbt.com/documentation/<section>/<page>/` (number
   prefixes stripped).
-- **The site is built with Docusaurus, which can parse pages as MDX:** put Jinja, dicts and anything with
+- **Pages are parsed as MDX:** put Jinja, dicts and anything with
   `{`, `}` or `<` inside backticks or code fences, never as plain text (also not in table cells).
 - Code fences use `jinja`, `sql` or `yaml`. Long optional examples go into `<details>` blocks, as on the
   reference data pages.
