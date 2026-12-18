@@ -81,7 +81,7 @@ Use `.github/pull_request_template.md`; delete the comments and the sections tha
 | Docs or typo | Title, one or two sentences on what was wrong and where. No testing section. |
 | Bug fix on one adapter | Exact error and conditions; root cause (file/CTE and why); the change in one to three sentences; other adapters: "unaffected because ..." or "checked X, Y"; compatibility; testing with versions, base commit, before/after, what was not verified; `Fixes #<n>`. |
 | Change across adapters | As above, plus a table per adapter (or per macro): change and result, unchanged adapters with the reason. Mention code families handled together (T-SQL, Spark, Postgres). |
-| New parameter or global variable | The user problem in a short paragraph; name, type, default and precedence (per-call parameter before global variable); a short compiled-SQL example; default keeps the old output; places updated (front end, implementations, `.yml`, `.md`, `docs/`, premium call, `dbt_project.yml`); testing; whether a regression case or a change outside this repository is needed. |
+| New parameter or global variable | The user problem in a short paragraph; name, type, default and precedence (per-call parameter before global variable); a short compiled-SQL example; default keeps the old output; places updated (top-level macro, implementations, `.yml`, `.md`, `docs/`, premium call, `dbt_project.yml`); testing; whether a regression case or a change outside this repository is needed. |
 | Breaking change | `!` in the title; who is affected; migration steps (for example `--full-refresh`, or which variable restores the old behavior); why it cannot be opt-in. |
 
 Always: `Fixes #<n>` written exactly so (not `Fixes #(<n>)`). Only public references: no links or

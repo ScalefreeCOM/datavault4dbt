@@ -3,6 +3,9 @@
 Technical map of the machinery behind the public macros. Read the referenced file before you change
 anything in it; this page tells you where to look and what depends on what.
 
+Contents: parameter parsing · source models · incremental loading and high-water marks · hashing ·
+ghost records and timestamps · global-variable readers · Fusion · premium package hook · rehashing
+
 ## Parameter parsing (`macros/internal/metadata_processing/yaml_metadata_parser.sql`)
 
 `yaml_metadata_parser(name, yaml_metadata, parameter, required, documentation)`:
@@ -90,12 +93,12 @@ Three patterns exist; pick the one the surrounding code uses:
 ## Fusion
 
 `get_static_analysis_config(macro_name)` (`macros/supporting/fusion_static_analysis.sql`) returns `'off'`
-for listed macro/adapter pairs when `datavault4dbt.enable_static_analysis_overwrite` is true; the front end
+for listed macro/adapter pairs when `datavault4dbt.enable_static_analysis_overwrite` is true; the top-level macro
 then emits `{{ config(static_analysis='off') }}`. `require-dbt-version` allows `<3.0.0` for Fusion.
 
 ## Premium package hook
 
-Every front end calls `datavault4dbt_premium_package.insert_metadata_<entity>(...)` when
+Every top-level macro calls `datavault4dbt_premium_package.insert_metadata_<entity>(...)` when
 `datavault4dbt.use_premium_package` is true. That package is maintained separately by Scalefree; this
 repository only has to pass the same arguments as to the dispatch call. Mention any new parameter in the
 PR so maintainers can update the premium package.

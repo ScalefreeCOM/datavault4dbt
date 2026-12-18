@@ -1,6 +1,6 @@
 ---
 name: adding-macro-parameters
-description: Adds or changes a parameter of a public datavault4dbt macro end to end - front-end signature, parameter description, yaml_metadata parsing, premium package call, dispatch call, all 12 adapter implementations, the macro .yml arguments, the .md docs block and the docs/ parameter table - while keeping existing calls backward compatible. Use when working in the datavault4dbt source repository and a macro such as hub, link, sat_v0, pit or stage needs a new or changed argument. Not for passing parameters in a user's dbt model.
+description: Adds or changes a parameter of a public datavault4dbt macro end to end - top-level signature, parameter description, yaml_metadata parsing, premium package call, dispatch call, all 12 adapter implementations, the macro .yml arguments, the .md docs block and the docs/ parameter table - while keeping existing calls backward compatible. Use when working in the datavault4dbt source repository and a macro such as hub, link, sat_v0, pit or stage needs a new or changed argument. Not for passing parameters in a user's dbt model.
 metadata:
   author: scalefree
   audience: contributors
@@ -52,7 +52,7 @@ each item.
 - **Default = old behavior.** With the parameter unset, the compiled SQL must be identical to `main`.
   Verify this by compiling a model before and after and diffing `target/compiled/`.
 - `yaml_metadata` wins over the explicit argument; do not add logic that assumes otherwise.
-- Validate invalid combinations in the front end with a clear compiler error, not deep inside one adapter.
+- Validate invalid combinations in the top-level macro with a clear compiler error, not deep inside one adapter.
 - Changing a default or removing a parameter is a breaking change: needs a major release, a PR section
   "Breaking change" with migration steps, and maintainer agreement in the issue first.
 - Stage options that are keys inside `hashed_columns` / `derived_columns` (for example
@@ -65,7 +65,7 @@ each item.
 python3 .claude/skills/validating-datavault4dbt-changes/scripts/check_package.py
 ```
 
-It reports, as ERROR, any implementation whose signature differs from the front end, a dispatch call that
+It reports, as ERROR, any implementation whose signature differs from the top-level macro, a dispatch call that
 does not pass the new parameter, and `.yml` arguments that differ from the signature; a premium call that
 differs is a WARN. Then compile a model with the parameter unset and set, on at least one adapter.
 
@@ -73,7 +73,7 @@ differs is a WARN. Then compile a model with the parameter unset and set, on at 
 
 | Mistake | Correct |
 |---|---|
-| Parameter added to the front end and to Snowflake only | All 12 implementations get it; the script flags the rest |
+| Parameter added to the top-level macro and to Snowflake only | All 12 implementations get it; the script flags the rest |
 | `type: boolean` / `type: string|list` in the `.yml` | `bool` / `any` |
 | New parameter inserted in the middle of the signature | Append at the end |
 | Default chosen to enable the new behavior | Default keeps the old behavior; users opt in |

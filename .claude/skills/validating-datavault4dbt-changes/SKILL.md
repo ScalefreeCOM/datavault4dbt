@@ -24,7 +24,7 @@ untracked changes against the merge base. Exit code 1 means at least one ERROR.
 
 | Check | Level | Fix |
 |---|---|---|
-| `signature` | ERROR | Implementation or dispatch call does not match the front-end signature: add the parameter everywhere |
+| `signature` | ERROR | Implementation or dispatch call does not match the top-level signature: add the parameter everywhere |
 | `yml-args` | ERROR | `.yml` `arguments` differ from the signature: update the `.yml` |
 | `yml-type` | ERROR | Type not accepted by dbt/Fusion: use `string`, `bool`, `integer`, `any`, `relation`, `column`, `list[...]`, `dict[...]` |
 | `yml-coverage` | ERROR | New macro without `.yml` entry: add one in the `.yml` of its folder |

@@ -316,7 +316,7 @@ def check_signatures(repo, rep, in_scope, changes):
     """Top-level parameters vs dispatch kwargs vs adapter implementations vs premium call."""
     for name, kwargs, path, line, caller in repo.dispatches:
         if "yaml_metadata" not in caller.params or caller.base_name != name:
-            continue  # only public front-end macros
+            continue  # only public top-level macros
         expected = set(caller.params) - {"yaml_metadata"}
         scope_hit = in_scope(path)
         if kwargs != expected:

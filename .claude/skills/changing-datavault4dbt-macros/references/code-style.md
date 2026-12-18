@@ -17,8 +17,8 @@ ask for. Do not reformat existing lines that you do not otherwise change.
   to fix it. Warnings: `{%- do exceptions.warn("...") -%}` inside `{% if execute %}`.
 - Debug output only behind the flag:
   `{% if var('datavault4dbt.show_debug_logs', false) %}{{ log('...', false) }}{% endif %}`.
-- Prefer booleans compared as `== true` / `== false` only where the surrounding code does; values from
-  YAML can be strings, so check the existing handling before simplifying.
+- Values from `yaml_metadata` or `var()` can be strings (`'true'`); keep the existing boolean handling
+  when you simplify a condition.
 
 ## SQL
 

@@ -5,15 +5,30 @@ for humans who work **on the source code of the datavault4dbt dbt package**.
 
 > **Scope guard.** These instructions are for contributors to this repository. If this file sits inside
 > `dbt_packages/datavault4dbt/` of a dbt project, you are a *user* of the package, not a contributor:
-> ignore this file and everything under `.claude/`. For building Data Vault models with datavault4dbt
-> (staging, hubs, links, satellites, PITs, configuration, troubleshooting your models), use the
-> [datavault4dbt agent skills](https://github.com/ScalefreeCOM/datavault4dbt-agent-skills) and the
-> [documentation](https://www.datavault4dbt.com/documentation/).
+> ignore this file and everything under `.claude/`, and see "Out of scope here" at the end.
 
 This repository is the package itself: Jinja macros that generate SQL for 12 adapters. There are no
 models, no seeds, no tests and no package dependencies in it. Your job here is technical: change macros
 correctly on every adapter, keep the public interface stable, and keep code, `.yml`, docs and PR in sync.
-You do not need to be a Data Vault modeling expert, and you should not give modeling advice in code or PRs.
+
+## Commands
+
+```bash
+# static checks against origin/main (parity, signatures, .yml, Fusion types, docs); needs PyYAML (ships with dbt)
+python3 .claude/skills/validating-datavault4dbt-changes/scripts/check_package.py
+python3 .claude/skills/validating-datavault4dbt-changes/scripts/check_package.py --all   # whole package
+# compile in a sandbox dbt project whose packages.yml installs this clone: "- local: <path>"
+dbt deps && dbt compile -s <model>          # then diff target/compiled/ before and after the change
+```
+
+## Boundaries
+
+- **Always:** change every adapter with the same logic; run the static checks before a commit; report
+  only tests you actually ran and list unverified adapters as unverified.
+- **Ask first:** pushing, opening or updating a PR, commenting on GitHub, changing a default or anything
+  else that breaks existing projects, renaming paths under `docs/`.
+- **Never:** push to `main`, merge, add labels, read or print credential files (`profiles.yml`, `.env`),
+  reference private repositories or trackers, give Data Vault modeling advice (see "Out of scope here").
 
 ## Golden rules
 
@@ -46,8 +61,6 @@ These are the review checklist. Reviewers (human and Copilot) check every PR aga
    names (`stg_customer`, `hk_customer_h`).
 9. **No clutter.** No commented-out code, unused variables, stale comments or debug output. Comments use
    Jinja `{# #}` so they do not end up in compiled SQL. Files use LF line endings (`.gitattributes`).
-10. **Never invent results.** Report only tests you actually ran. Unverified adapters are listed as
-    unverified, not as working.
 
 ## Repository map
 
@@ -56,7 +69,7 @@ dbt_project.yml          package name, version, require-dbt-version, ALL global 
 macros/
   tables/                public entity macros: hub, link, nh_link, sat_v0/v1, ma_sat_v0/v1, nh_sat, eff_sat_v0,
                          rec_track_sat, ref_hub, ref_sat_v0/v1, ref_table, pit, control_snap_v0/v1
-    <macro>.sql          front end: parameter docs + parsing + dispatch (no SQL)
+    <macro>.sql          top-level macro: parameter docs + parsing + dispatch (no SQL)
     <macro>.yml          macro documentation (arguments + one entry per adapter implementation)
     <macro>.md           {% docs <macro> %} block referenced by the .yml
     <adapter>/<macro>.sql   SQL implementation per adapter (12 folders)
@@ -104,61 +117,36 @@ adapter fallback): `databricks` ↔ `fabricspark`; `fabric` ↔ `sqlserver` ↔ 
   `default__timestamp_format`, `default__clocktick_unit` and similar readers read the `'bigquery'` key of
   the adapter-keyed dict. A new adapter needs its own reader variants and its own key in every dict.
 - **yaml_metadata overrides arguments.** If a parameter is set both ways, the YAML value is used.
-- **Debug logging pattern:** `{% if var('datavault4dbt.show_debug_logs', false) %}{{ log(..., false) }}{% endif %}`.
-- **Helpers return dicts as JSON strings** (`{{ return(my_dict | tojson) }}`), callers use `fromjson(...)`.
 - **Some variables are read in code but not declared in `dbt_project.yml`** (for example
   `datavault4dbt.clocktick_step_size`, `datavault4dbt.set_casing`). Always pass a default to `var()`.
 - **`dbt_project.yml` `version:`** is not read by dbt Hub (it uses git tags). It must exist for dbt <= 1.4
   and is never changed in feature PRs; maintainers handle it at release time.
 
-## Where to change what
-
-| Task | Files |
-|---|---|
-| Fix SQL of an entity on one adapter | `macros/tables/<adapter>/<macro>.sql`, then check its code family and the other adapters |
-| Change behavior of an entity everywhere | all 12 `macros/tables/<adapter>/<macro>.sql` (+ `.md`/`docs/` if visible to users) |
-| Add or change a macro parameter | see skill `adding-macro-parameters` (front end, 12 implementations, `.yml`, `.md`, `docs/`) |
-| Add a global variable | `dbt_project.yml` `vars:`, a reader macro in `macros/supporting/`, `supporting.yml`, `docs/26_general-usage-notes/29_global-variables/` |
-| Hashing | `macros/supporting/hash.sql`, `hash_standardization.sql`, `hash_default_values.sql`, `hash_method.sql`, `macros/staging/hash_columns.sql` |
-| Ghost records / timestamps | `ghost_record_per_datatype.sql`, `string_to_timestamp.sql`, `beginning_of_all_times*.sql`, `end_of_all_times*.sql` |
-| Fusion static analysis list | `macros/supporting/fusion_static_analysis.sql` + table in `docs/26_general-usage-notes/26_fusion-compatibility/` |
-| User documentation | `docs/` (see skill `updating-datavault4dbt-docs`) |
-| New adapter | see skill `adding-adapter-support` |
+Hot spots: hashing lives in `macros/supporting/hash*.sql` and `macros/staging/hash_columns.sql`;
+ghost records and timestamps in `ghost_record_per_datatype.sql`, `string_to_timestamp.sql` and the
+`*_of_all_times*.sql` readers; the Fusion list in `macros/supporting/fusion_static_analysis.sql` (plus the
+table in `docs/26_general-usage-notes/26_fusion-compatibility/`).
 
 ## Testing
 
-There is no test suite in this repository. Use, in this order:
+There is no test suite in this repository.
 
-1. **Static checks:** `python3 .claude/skills/validating-datavault4dbt-changes/scripts/check_package.py`
-   (parity, signatures, `.yml`, Fusion types, docs blocks; needs PyYAML, which dbt installs).
-2. **Compile in a sandbox project.** Create a separate dbt project with
-   `packages:\n  - local: <path to this clone>` in `packages.yml`, run `dbt deps`, write a minimal model
-   that calls the macro, then `dbt compile` (or `dbt build`) and read `target/compiled/`. Compare the
-   compiled SQL before and after your change. The repository root also works as a quick sandbox:
-   `models/` and `packages.yml` are git-ignored, and the profile name is `datavault4dbt`.
-   Never read, print or commit `profiles.yml`, `.env` or other credential files.
-3. **CI across adapters.** Maintainers trigger the integration test suite on all adapters by adding the
-   `testing` label to a PR (results are posted by a bot). Agents never add labels. Scalefree team
-   members who have access to the internal test project are encouraged to add a regression case there
-   for new parameters and fixed bugs; it is welcome, not required for a PR.
-
-State in the PR what you ran, on which adapter and versions, and what you did not verify.
+1. Static checks (see "Commands").
+2. Compile a minimal model in a sandbox project and compare the compiled SQL before and after. The
+   repository root also works: `models/` and `packages.yml` are git-ignored, the profile is `datavault4dbt`.
+3. Maintainers run the integration tests on all adapters by adding the `testing` label to a PR. Scalefree
+   team members with access to the internal test project are welcome to add a regression case there; it
+   is not required.
 
 ## Git and pull requests
 
 - Branch from current `main`: `<type>/<issue>-<short-slug>`, e.g. `fix/512-snowflake-string-to-timestamp`.
-  Never work on `main` of a fork or on `patch-1`.
-- Types: `feat`, `fix`, `docs`, `refactor`, `chore`. Scope: the adapter (`snowflake`, `fabric/sqlserver`)
-  or the area (`hash`, `stage`, `pit`, `eff_sat`, `rehashing`, `docs`).
 - **PR title = squash commit = release note line:** `type(scope): imperative summary`, e.g.
-  `fix(postgres): cast ghost record ldts to the default timestamp type`. Docs-only PRs use `docs(<area>):`.
-- Fill the PR template: problem with the exact error, root cause, change (a per-adapter table when several
-  adapters change), compatibility, what is out of scope, `Fixes #<n>` written exactly like that, testing.
-- Open the PR ready for review once validated (drafts are not reviewed here). Never push to `main`, never
-  merge, never force-push someone else's branch.
-- A PR with a single commit gets the commit subject as squash title: it follows the same title rule.
-- Keep the description in sync with the final diff after review rounds.
-- Answer every review comment (human or Copilot) inline: "Fixed in `<sha>`" or "Not changing because ...".
+  `fix(postgres): cast ghost record ldts to the default timestamp type`. Types `feat`, `fix`, `docs`,
+  `refactor`, `chore`; scope is the adapter or the area. A single-commit PR uses the commit subject as
+  squash title, so it follows the same rule.
+- Fill the PR template, open the PR ready for review (drafts are not reviewed here), answer every review
+  comment inline, and keep the description in sync with the final diff.
 - Details: skill `opening-datavault4dbt-pull-requests`.
 
 ## Skills
