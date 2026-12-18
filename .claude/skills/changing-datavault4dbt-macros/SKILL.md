@@ -38,8 +38,8 @@ others. Work adapter-complete from the start.
    - `docs/` page when user-visible behavior changes (see `updating-datavault4dbt-docs`)
    - `fusion_static_analysis.sql` and the Fusion docs table if a macro starts or stops needing
      `static_analysis='off'` on an adapter
-7. **Validate:** run the `validating-datavault4dbt-changes` skill, then compile in a sandbox project and
-   compare the compiled SQL before and after.
+7. **Validate:** run the `validating-datavault4dbt-changes` skill (`dbt parse`, and a compile on an
+   adapter if you have access).
 
 ## Beyond the golden rules in AGENTS.md
 

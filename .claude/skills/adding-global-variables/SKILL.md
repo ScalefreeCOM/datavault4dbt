@@ -26,9 +26,11 @@ Name it `datavault4dbt.<snake_case>`. Never use names without the `datavault4dbt
 
 ## 2. `dbt_project.yml`
 
-Add the variable under `vars:` in the matching comment section. For an adapter-keyed dict, add **all 12
-adapter keys** (lower case, same order as the neighboring dicts). The default must equal the value that was
-hard-coded before, per adapter.
+Add the variable under `vars:` in the matching comment section. For an adapter-keyed dict, add a key
+(lower case, same order as the neighboring dicts) for every adapter the variable applies to; each adapter
+with its own reader variant needs one. An adapter can be left out when the reader's built-in default is
+right for it (existing dicts do this, e.g. `first_day_of_week` has no `trino` key). The default must
+equal the value that was hard-coded before, per adapter.
 
 ## 3. Read it
 
@@ -58,7 +60,7 @@ hard-coded before, per adapter.
 
 ## 5. Verify
 
-- An adapter-keyed dict has all 12 adapter keys.
+- `dbt parse` passes, and every adapter the variable applies to has a key.
 - Compile a model on at least one adapter with the variable unset (identical SQL to `main`), set to a plain
   value, and set to a dict.
 
@@ -67,7 +69,7 @@ hard-coded before, per adapter.
 | Mistake | Correct |
 |---|---|
 | `var('datavault4dbt.x')` without default | `var('datavault4dbt.x', <old value>)`, users may not have the variable |
-| Dict with only the adapters you tested | All 12 keys |
+| Dict with only the adapters you tested | A key for every adapter the variable applies to |
 | Only `default__` reader | One variant per adapter, otherwise every adapter reads the `bigquery` key |
 | Renaming an existing variable | Breaking for every user override; add a new one and keep reading the old one |
 | Docs row without the default per adapter | List the defaults, they differ per adapter |

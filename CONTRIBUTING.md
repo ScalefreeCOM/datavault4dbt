@@ -47,8 +47,9 @@ humans alike; please read its "Golden rules" before your first PR.
    global variables in `dbt_project.yml` belong in the same PR.
 5. **Keep defaults stable.** With default settings, existing projects must compile to the same SQL.
    Anything else is a breaking change and must be marked as such.
-6. **Validate** before you push: compile your change in a sandbox dbt project that installs your clone via
-   `packages.yml` -> `- local: <path>` and compare the compiled SQL with `main`. The checklist in
+6. **Validate** before you push: run `dbt parse` in a dbt project that installs your clone via
+   `packages.yml` -> `- local: <path>` (no database connection needed). If you have access to an adapter,
+   also compile or build a small model there and compare the SQL with `main`. The checklist in
    [`.claude/skills/validating-datavault4dbt-changes/SKILL.md`](.claude/skills/validating-datavault4dbt-changes/SKILL.md)
    lists what reviewers look at.
 7. **Open the PR** with a title in the form `type(scope): summary`, for example
@@ -59,8 +60,9 @@ humans alike; please read its "Golden rules" before your first PR.
 ### Testing and CI
 
 There are no tests inside this repository. Maintainers run the integration test suite on all supported
-adapters by adding the `testing` label to a PR; the results are posted as a comment. Please describe
-your own tests (adapter, versions, before/after) in the PR.
+adapters by adding the `testing` label to a PR; a bot posts the results as a comment. Contributors cannot
+add the label themselves: just ask for a test run in the PR. Please describe your own checks (`dbt parse`,
+compile or build on which adapter and version) in the PR.
 
 ### Using a coding agent
 

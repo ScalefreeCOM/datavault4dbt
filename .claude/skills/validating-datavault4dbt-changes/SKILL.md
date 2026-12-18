@@ -1,6 +1,6 @@
 ---
 name: validating-datavault4dbt-changes
-description: Validates a change to the datavault4dbt package source before commit or PR - checks adapter parity, signatures against the macro .yml, Fusion-valid yml types and docs blocks with a few git and grep commands, compiles in a sandbox project, and walks the golden-rules checklist. Use when working in the datavault4dbt source repository and you are about to commit, push or open a pull request, or after addressing review comments. Not for testing a user's Data Vault models.
+description: Validates a change to the datavault4dbt package source before commit or PR - parses the Jinja with dbt parse, checks adapter parity, signatures against the macro .yml, Fusion-valid yml types and adapter keys with a few git and grep commands, optionally compiles on an available adapter, and walks the golden-rules checklist. Use when working in the datavault4dbt source repository and you are about to commit, push or open a pull request, or after addressing review comments. Not for testing a user's Data Vault models.
 metadata:
   author: scalefree
   audience: contributors
@@ -27,22 +27,36 @@ git diff --check origin/main...HEAD                      # trailing whitespace, 
   `integer`, `any`, `relation`, `column`, `list[...]`, `dict[...]`:
   `grep -rnE "type: (boolean|dictionary|timestamp|.*\|)" macros/ --include='*.yml'` must return nothing.
 - **Docs blocks.** Every Jinja example in a `macros/**/*.md` docs block is inside `{% raw %}`.
-- **Global variables.** A new adapter-keyed variable in `dbt_project.yml` has all 12 adapter keys.
+- **Global variables.** A new adapter-keyed variable has a key for every adapter it applies to (see
+  `adding-global-variables`).
 
-## 2. Compile
+## 2. Parse the Jinja (no database needed)
 
-In a sandbox dbt project that installs this clone with `packages.yml` -> `- local: <path>` (or in the
-repository root, where `models/` and `packages.yml` are git-ignored and the profile is `datavault4dbt`):
+In a dbt project that installs this clone with `packages.yml` -> `- local: <path>` (your own project, or
+the repository root, where `models/` and `packages.yml` are git-ignored and the profile is
+`datavault4dbt`):
+
+```bash
+dbt deps && dbt parse
+```
+
+It needs the adapter plugin and a profile, but no connection, so a dummy profile is enough. It catches
+Jinja syntax errors in all macros, Jinja outside `{% raw %}` in docs blocks, broken `.yml` and missing
+docs blocks. It does not check the generated SQL. Do not read or print an existing `profiles.yml`.
+
+## 3. Compile (only if you have access to an adapter)
 
 1. Write the smallest model that exercises the change, and one that uses only defaults.
-2. `dbt compile -s <model>` on `main` and on your branch; diff `target/compiled/`.
-3. With default settings the SQL must be identical unless the change is meant to alter it.
-4. If you can, `dbt build` a full refresh and an incremental run on each changed adapter.
+2. `dbt compile -s <model>` on `main` and on your branch; diff `target/compiled/`. With default settings
+   the SQL must be identical unless the change is meant to alter it.
+3. If possible, `dbt build` a full refresh and an incremental run.
 
-`dbt parse` also catches broken Jinja in macros and docs blocks. Do not read or print `profiles.yml`.
+Without access, say so in the PR. The run on all adapters happens in the PR: ask a maintainer for the
+`testing` label.
 
-## 3. Checklist
+## 4. Checklist
 
+- [ ] `dbt parse` passes
 - [ ] Every adapter with the same logic changed, or the PR says why not
 - [ ] Top-level macro, implementations, premium call, dispatch call and `.yml` agree on parameters
 - [ ] `docs/` page and macro `.md` updated, "Available from vX.Y.Z" for new options

@@ -57,9 +57,10 @@ on `default__` (write down why).
 
 ## 6. Verify
 
-- The inventory from step 2 is fully covered, and every adapter-keyed dict has the new key.
-- Build the complete test project of a sandbox on the new adapter: full refresh, then an incremental run,
-  both with default variables. Report PASS/ERROR counts and adapter versions in the PR.
+- The inventory from step 2 is fully covered, every adapter-keyed dict the new adapter needs has its key,
+  and `dbt parse` passes.
+- Build a dbt project with models for every entity on the new adapter: full refresh, then an incremental
+  run, both with default variables. Report PASS/ERROR counts and adapter versions in the PR.
 - Ask a maintainer to add the adapter to the CI test matrix.
 
 ## Common mistakes

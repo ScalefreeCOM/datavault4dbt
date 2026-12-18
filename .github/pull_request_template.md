@@ -32,8 +32,9 @@ Fixes #
 
 ## How has this been tested?
 
-<!-- What you ran (compile, full refresh, incremental run, test project), on which adapters, and the result,
-     for example before/after error and PASS counts. Name what you did not verify. -->
+<!-- What did you check: diff review, `dbt parse`, compile/build on which adapter, with which result
+     (for example before/after error and PASS counts)? Name what you did not verify.
+     The full run on all adapters is started by a maintainer with the `testing` label: ask for it here. -->
 
 - datavault4dbt version: <!-- main @ <sha> + this PR -->
 - dbt version: <!-- Core or Fusion, version -->

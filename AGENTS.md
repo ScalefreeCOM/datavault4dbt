@@ -21,8 +21,9 @@ changes the output of existing models as a breaking change.
 ```bash
 git diff --name-only origin/main...HEAD     # changed files: is every adapter with the same logic among them?
 grep -rn "macro [a-z]*__<macro>(" macros/   # all adapter implementations of a macro
-# compile in a sandbox dbt project whose packages.yml installs this clone: "- local: <path>"
-dbt deps && dbt compile -s <model>          # then diff target/compiled/ before and after the change
+# in your own dbt project that installs this clone via packages.yml "- local: <path>":
+dbt deps && dbt parse                       # Jinja and .yml check, no database connection needed
+dbt compile -s <model>                      # only with a connection: diff target/compiled/ before/after
 ```
 
 ## Boundaries
@@ -133,12 +134,17 @@ adapter fallback): `databricks` ↔ `fabricspark`; `fabric` ↔ `sqlserver` ↔ 
 
 There is no test suite in this repository.
 
-1. Compile a minimal model in a sandbox project and compare the compiled SQL before and after (skill
-   `validating-datavault4dbt-changes`). The repository root also works: `models/` and `packages.yml` are
-   git-ignored, the profile is `datavault4dbt`.
-2. Maintainers run the integration tests on all adapters by adding the `testing` label to a PR. Scalefree
-   team members with access to the internal test project are welcome to add a regression case there; it
-   is not required.
+1. **Always, no database needed:** review the diff for adapter parity, signatures and `.yml`, then run
+   `dbt parse` in a dbt project that installs this clone (a dummy profile is enough).
+2. **If you have access to an adapter:** compile or build a minimal model in that project and compare
+   the compiled SQL before and after. No separate sandbox project is required.
+3. **In the PR:** ask a maintainer for a test run. Maintainers add the `testing` label, which runs the
+   integration tests on all adapters (dbt Core, and dbt Fusion where available); a bot posts a combined
+   result and one result per adapter (⚠️ means "not run", not "failed"). Failures on adapters you did not
+   touch can be known issues: ask instead of guessing. Scalefree team members can add a regression case
+   to the internal test project (see the internal documentation); it is not required for a PR.
+
+Details: skill `validating-datavault4dbt-changes`.
 
 ## Git and pull requests
 

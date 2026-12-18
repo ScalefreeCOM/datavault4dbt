@@ -1,6 +1,6 @@
 ---
 name: triaging-datavault4dbt-issues
-description: Triages a bug report or GitHub issue against the datavault4dbt package source - identifying the macro, adapter and code path, comparing the implementation with sibling adapters, reproducing with a minimal sandbox model, finding the introducing commit, checking for duplicates, and proposing a fix scope. Use when working in the datavault4dbt source repository and asked to investigate an issue, an error report or unexpected compiled SQL that points to a bug in the package code. Not for troubleshooting a user's own models or configuration.
+description: Triages a bug report or GitHub issue against the datavault4dbt package source - identifying the macro, adapter and code path, comparing the implementation with sibling adapters, reproducing with a minimal model where the adapter is available, finding the introducing commit, checking for duplicates, and proposing a fix scope. Use when working in the datavault4dbt source repository and asked to investigate an issue, an error report or unexpected compiled SQL that points to a bug in the package code. Not for troubleshooting a user's own models or configuration.
 metadata:
   author: scalefree
   audience: contributors
@@ -48,7 +48,7 @@ reporter's version.
 
 ## 4. Reproduce
 
-In a sandbox project with `packages.yml` -> `- local: <path to this clone>`:
+If you have access to the adapter, in a dbt project with `packages.yml` -> `- local: <path to this clone>`:
 
 1. Minimal source data or a seed with neutral names (`stg_customer`), the smallest model call that shows
    the problem.

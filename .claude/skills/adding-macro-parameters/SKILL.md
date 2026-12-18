@@ -68,7 +68,8 @@ grep -rn "macro [a-z]*__<macro>(" macros/
 ```
 
 All 12 must list the new parameter, and so must the dispatch call, the premium call and the `.yml`.
-Then compile a model with the parameter unset (SQL identical to `main`) and set, on at least one adapter.
+Run `dbt parse`. If you have access to an adapter, compile a model with the parameter unset (SQL
+identical to `main`) and set.
 
 ## Common mistakes
 
