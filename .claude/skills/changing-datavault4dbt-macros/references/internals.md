@@ -38,8 +38,9 @@ Table implementations select new rows only when `is_incremental()`:
 - `performance_filter.sql` holds per-adapter filters (`filter_latest_entries_in_sat`,
   `filter_distinct_target_hashkey_in_{hub,link,nh_link,nh_sat}`)
 
-Unit tests on incremental models can make `this` `none` or a string; implementations raise a helpful error
-for `none` and use a subquery high-water mark for strings.
+Unit tests on incremental models can make `this` `none` or a string. The `bigquery/` (`default__`) and a
+few `snowflake/` implementations raise a helpful error for `none` and use a subquery high-water mark for
+strings; the other adapters do not have this guard yet. Add it when you write or change such logic.
 
 ## Hashing
 

@@ -37,7 +37,8 @@ docs/
   number can appear in different folders (`40_sqlserver` and `40_testing-a-data-vault` both exist).
 - **Adding a page:** append it at the end of its section with the next free number of that section. Never
   renumber or rename existing files to make room.
-- A new folder needs `_category_.json` with `{"label": "<Sidebar label>"}`.
+- A folder that holds several pages gets a `_category_.json` with `{"label": "<Sidebar label>"}`.
+  Single-page folders (each adapter-notes page, `29_global-variables`, ...) have none; follow the siblings.
 - Images go to an `img/` folder next to the page and are linked as `./img/<file>`.
 
 ## Page format

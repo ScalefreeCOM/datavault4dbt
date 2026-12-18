@@ -19,7 +19,7 @@ changes the output of existing models as a breaking change.
 ## Commands
 
 ```bash
-git diff --name-only origin/main...HEAD     # changed files: is every adapter with the same logic among them?
+git fetch origin && git diff --name-only origin/main   # changed files incl. uncommitted: all adapters with the same logic?
 grep -rn "macro [a-z]*__<macro>(" macros/   # all adapter implementations of a macro
 # in your own dbt project that installs this clone via packages.yml "- local: <path>":
 dbt deps && dbt parse                       # Jinja and .yml check, no database connection needed
@@ -61,9 +61,10 @@ These are the review checklist. Reviewers (human and Copilot) check every PR aga
 7. **Package conventions.** Call package macros as `datavault4dbt.<macro>()`. Dispatch with
    `adapter.dispatch('<macro>', 'datavault4dbt')`. Adapter files under `macros/tables/<adapter>/` and
    `macros/staging/<adapter>/` hold exactly one macro. A new helper gets its own file named after it.
-8. **Unit-test safe.** Code that uses `this`, `run_query` or `load_relation` in incremental logic
-   handles `this is none` (raise a helpful error) and `this is string` (subquery fallback), as the
-   existing table macros do.
+8. **Unit-test safe.** New or changed incremental logic that reads `this` (`run_query`, `load_relation`)
+   handles `this is none` (raise a helpful error) and `this is string` (subquery fallback). Template:
+   `macros/tables/bigquery/hub.sql`; today only the `bigquery/` and a few `snowflake/` implementations
+   have this guard.
 9. **Public repository hygiene.** No client names, real data, hostnames, account ids, credentials or links
    to private repositories or trackers in code, docs, commits, issues or PRs. Example data uses neutral
    names (`stg_customer`, `hk_customer_h`).

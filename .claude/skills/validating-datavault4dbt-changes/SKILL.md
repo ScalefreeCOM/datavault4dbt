@@ -13,8 +13,10 @@ Report what you ran and what you could not run; never claim an adapter works wit
 ## 1. Quick checks
 
 ```bash
-git diff --name-only origin/main...HEAD                  # what changed
-git diff --check origin/main...HEAD                      # trailing whitespace, CRLF
+git fetch origin
+git diff --name-only origin/main                         # what changed, including uncommitted edits
+git status --short                                       # new, untracked files
+git diff --check origin/main                             # trailing whitespace, CRLF
 ```
 
 - **Adapter parity.** For every changed file `macros/<area>/<adapter>/<file>.sql`, the same file of the
@@ -27,7 +29,7 @@ git diff --check origin/main...HEAD                      # trailing whitespace, 
   `integer`, `any`, `relation`, `column`, `list[...]`, `dict[...]`:
   `grep -rnE "type: (boolean|dictionary|timestamp|.*\|)" macros/ --include='*.yml'` must return nothing.
 - **Docs blocks.** Every Jinja example in a `macros/**/*.md` docs block is inside `{% raw %}`.
-- **Global variables.** A new adapter-keyed variable has a key for every adapter it applies to (see
+- **Global variables.** A new adapter-keyed variable has a key for every adapter that reads it (see
   `adding-global-variables`).
 
 ## 2. Parse the Jinja (no database needed)

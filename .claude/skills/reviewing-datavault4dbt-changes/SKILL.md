@@ -34,8 +34,8 @@ Run the quick checks of the `validating-datavault4dbt-changes` skill on the chan
    implementation and `.yml` arguments agree.
 4. **Compatibility.** Defaults keep the previous output? Renamed or reordered parameters or variables?
    Hashing changes that alter stored values? If yes, is it declared as breaking with migration steps?
-5. **Fusion and unit tests.** Valid `.yml` types, static-analysis block kept, `this` handled as `none`
-   and string where `is_incremental()` logic reads the target.
+5. **Fusion and unit tests.** Valid `.yml` types, static-analysis block kept, new or changed
+   `is_incremental()` logic that reads the target handles `this` as `none` and as string.
 6. **Docs.** `docs/` page, `.md` docs block, `.yml` descriptions, global variables page, README (adapter
    list), "Available from" versions.
 7. **Hygiene.** Commented-out code, unused variables, stale comments, debug logs, unrelated
