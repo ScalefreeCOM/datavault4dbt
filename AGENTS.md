@@ -56,8 +56,9 @@ These are the review checklist. Reviewers (human and Copilot) check every PR aga
    call, the `adapter.dispatch(...)` call, every `<adapter>__` implementation and the `.yml` `arguments`.
 6. **dbt v1 and dbt v2 compatible.** The package supports dbt v1 (dbt Core 1.x) and dbt v2 (formerly
    dbt Fusion). `.yml` argument types are only `string`, `bool`, `integer`, `any`, `relation`, `column`,
-   `list[...]`, `dict[...]` (use `any` for "string or list"; never `boolean`, `dictionary`, `timestamp`
-   or unions). Every top-level macro keeps the `get_static_analysis_config('<macro>')` block.
+   `list[...]`, `dict[...]`: dbt v1 warns on every other type name (dbt v2 accepts more). Use `any` for
+   "string or list"; never `boolean`, `dictionary`, `timestamp`, a bare `dict` or `list`, or unions. Every
+   top-level macro keeps the `get_static_analysis_config('<macro>')` block.
 7. **Package conventions.** Call package macros as `datavault4dbt.<macro>()`. Dispatch with
    `adapter.dispatch('<macro>', 'datavault4dbt')`. Adapter files under `macros/tables/<adapter>/` and
    `macros/staging/<adapter>/` hold exactly one macro. A new helper gets its own file named after it.

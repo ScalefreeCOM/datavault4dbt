@@ -1,6 +1,6 @@
 ---
 name: validating-datavault4dbt-changes
-description: Validates a change to the datavault4dbt package source before commit or PR - parses the Jinja with dbt parse, checks adapter parity, signatures against the macro .yml, yml types valid for dbt v2 and adapter keys with a few git and grep commands, optionally compiles on an available adapter, and walks the golden-rules checklist. Use when working in the datavault4dbt source repository and you are about to commit, push or open a pull request, or after addressing review comments. Not for testing a user's Data Vault models.
+description: Validates a change to the datavault4dbt package source before commit or PR - parses the Jinja with dbt parse, checks adapter parity, signatures against the macro .yml, yml types valid for dbt v1 and adapter keys with a few git and grep commands, optionally compiles on an available adapter, and walks the golden-rules checklist. Use when working in the datavault4dbt source repository and you are about to commit, push or open a pull request, or after addressing review comments. Not for testing a user's Data Vault models.
 metadata:
   author: scalefree
   audience: contributors
@@ -26,8 +26,9 @@ git diff --check origin/main                             # trailing whitespace, 
   top-level macro (without `yaml_metadata`), and the dispatch and premium calls pass all of them:
   `grep -rn "macro [a-z]*__<macro>(" macros/` and compare with `macros/<area>/<macro>.sql`.
 - **`.yml`.** The `arguments` of the macro's `.yml` match the signature. Types are only `string`, `bool`,
-  `integer`, `any`, `relation`, `column`, `list[...]`, `dict[...]`:
-  `grep -rnE "type: (boolean|dictionary|timestamp|.*\|)" macros/ --include='*.yml'` must return nothing.
+  `integer`, `any`, `relation`, `column`, `list[...]`, `dict[...]`; dbt v1 warns on any other type name
+  (`dbt parse` shows `has an invalid type`). For the files you changed,
+  `grep -nE "type: ((boolean|dictionary|timestamp|dict|list) *$|.*\|)" <files>` must return nothing.
 - **Docs blocks.** Every Jinja example in a `macros/**/*.md` docs block is inside `{% raw %}`.
 - **Global variables.** A new adapter-keyed variable has a key for every adapter that reads it (see
   `adding-global-variables`).
@@ -59,7 +60,7 @@ Without access, say so in the PR. The run on all adapters happens in the PR: ask
 - [ ] `dbt parse` passes
 - [ ] Every adapter with the same logic changed, or the PR says why not
 - [ ] Top-level macro, implementations, premium call, dispatch call and `.yml` agree on parameters
-- [ ] `docs/` page and macro `.md` updated, "Available from vX.Y.Z" for new options
+- [ ] `docs/` page and macro `.md` updated
 - [ ] Defaults unchanged, or the PR has a "Breaking change" section with migration steps
 - [ ] Hash output unchanged on every adapter, unless the change is declared as breaking
 - [ ] No commented-out code, unused variables, debug output or unrelated reformatting

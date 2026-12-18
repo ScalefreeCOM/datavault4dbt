@@ -1,6 +1,6 @@
 ---
 name: updating-datavault4dbt-docs
-description: Edits the datavault4dbt documentation sources in docs/ (published to www.datavault4dbt.com) and the macro .md docs blocks following their conventions - Docusaurus front matter, numeric prefixes that equal sidebar_position, _category_.json, parameter tables, "Available from" notes, relative links and images. Use when working in the datavault4dbt source repository and adding or changing documentation for a macro, parameter, global variable or adapter, or fixing broken links and typos. Not for writing documentation of a user's Data Vault project.
+description: Edits the datavault4dbt documentation sources in docs/ (published to www.datavault4dbt.com) and the macro .md docs blocks following their conventions - Docusaurus front matter, numeric prefixes that equal sidebar_position, _category_.json, parameter tables, relative links and images. Use when working in the datavault4dbt source repository and adding or changing documentation for a macro, parameter, global variable or adapter, or fixing broken links and typos. Not for writing documentation of a user's Data Vault project.
 metadata:
   author: scalefree
   audience: contributors
@@ -13,8 +13,7 @@ metadata:
 and on every release tag:
 
 - Merged docs go live right away as the current (unreleased) version. There is no separate docs review.
-- A release tag freezes the docs as version `vX.Y`, which is what most users read. That is why new
-  options need "Available from vX.Y.Z".
+- A release tag freezes the docs as version `vX.Y`, which is what most users read.
 - **The site build fails on a broken link** (relative `.md` links and site links are checked), and pages
   are parsed as MDX. Either error stops the docs deployment after your merge.
 
@@ -75,8 +74,6 @@ Intro paragraph, features list.
 - **parameter:** explanation of the example
 ```
 
-- New parameters and variables end their explanation with "Available from vX.Y.Z" (the next release;
-  tell the maintainer in the PR that the number is a guess).
 - Global variables: a row in the matching table of `29_global-variables.md`, with per-adapter defaults.
 - Links between pages are relative paths to the `.md` file:
   `[rsrc_static Attribute](../../26_general-usage-notes/32_the-rsrc-static-attribute/32_the-rsrc-static-attribute.md)`.

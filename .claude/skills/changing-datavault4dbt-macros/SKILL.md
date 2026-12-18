@@ -33,7 +33,7 @@ others. Work adapter-complete from the start.
    bug fix whose purpose is to change it. Note any change of column types or values as a compatibility
    point in the PR.
 6. **Update the documentation in the same change:**
-   - `.yml` `arguments` when parameters change (types that dbt v2 accepts)
+   - `.yml` `arguments` when parameters change (types that dbt v1 accepts)
    - `.md` docs block when usage examples change (Jinja inside `{% raw %}`)
    - `docs/` page when user-visible behavior changes (see `updating-datavault4dbt-docs`)
    - `fusion_static_analysis.sql` and the table on the Fusion compatibility docs page if a macro starts or stops needing

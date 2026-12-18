@@ -52,8 +52,7 @@ equal the value that was hard-coded before, per adapter.
 
 - `macros/supporting/supporting.yml`: an entry for the reader macro and its variants.
 - `docs/26_general-usage-notes/29_global-variables/29_global-variables.md`: a row in the matching table
-  (`| Name | Usage | Explanation |`), with the per-adapter defaults if they differ, and
-  "Available from vX.Y.Z". Explain what changes for existing data when users change the value (for
+  (`| Name | Usage | Explanation |`), with the per-adapter defaults if they differ. Explain what changes for existing data when users change the value (for
   example "Changing it changes existing hashdiffs").
 - The docs page of each macro that uses it, if the behavior is visible there.
 - Mention the new variable in the PR: the user-facing agent skills repository mirrors the variable list.

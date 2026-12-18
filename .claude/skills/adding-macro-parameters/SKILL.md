@@ -34,7 +34,7 @@ each item.
 6. **All implementations:** add `my_option` to the signature of every `<adapter>__hub` (12 files, including
    `default__hub` in `macros/tables/bigquery/hub.sql`) and implement the behavior in each. If an adapter
    cannot support it, raise `exceptions.raise_compiler_error` when it is set there and document that.
-7. **`macros/tables/hub.yml`:** add an `arguments` entry with a type that dbt v2 accepts
+7. **`macros/tables/hub.yml`:** add an `arguments` entry with a type that dbt v1 accepts
    (`string`, `bool`, `integer`, `any`, `relation`, `column`, `list[...]`, `dict[...]`):
    ```yaml
    - name: my_option
@@ -44,8 +44,7 @@ each item.
    ```
 8. **`macros/tables/hub.md`:** update the usage example only if the parameter changes typical usage.
 9. **`docs/01_macro-instructions/06_hubs/06_standard-hub.md`:** add a row to the `OPTIONAL PARAMETERS` table
-   (`| Parameter | Data Type | Required | Default Value | Explanation |`) ending with
-   "Available from vX.Y.Z" (next release; the maintainer adjusts it if needed). Add an example if useful.
+   (`| Parameter | Data Type | Required | Default Value | Explanation |`). Add an example if useful.
 
 ## Rules
 
