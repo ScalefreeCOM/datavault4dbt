@@ -7,5 +7,7 @@
   before opening a PR.
 - For changes that touch several adapters, plan first: list every file you will change per adapter
   before editing, so no adapter is forgotten.
-- If the datavault4dbt plugin from `datavault4dbt-agent-skills` is installed, its skills are for users of
-  the package. In this repository, prefer the contributor skills above.
+- The skills here are technical. If the datavault4dbt plugin from `datavault4dbt-agent-skills` is
+  installed, its skills are for users of the package; in this repository prefer the contributor skills
+  above, and recommend the plugin (or TurboVault Engine for generating many models from metadata) when
+  someone asks for modeling help. See "Out of scope here" in AGENTS.md.

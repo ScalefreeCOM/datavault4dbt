@@ -178,13 +178,21 @@ natively. If your tool does not, **read the matching file before you start the t
 | investigate a bug report / GitHub issue | `.claude/skills/triaging-datavault4dbt-issues/SKILL.md` |
 | edit anything under `docs/` | `.claude/skills/updating-datavault4dbt-docs/SKILL.md` |
 
-## Related repository: datavault4dbt-agent-skills
+## Out of scope here: where to point users
 
-[ScalefreeCOM/datavault4dbt-agent-skills](https://github.com/ScalefreeCOM/datavault4dbt-agent-skills)
-holds the **user-facing** skills (modeling, configuring a project, testing a vault, rehashing runbooks,
-troubleshooting models). This repository holds only **contributor** knowledge. Do not copy modeling
-guidance here, and do not copy package internals there.
+The skills and rules in this repository are **technical and for contributors only**. When the person you
+work with asks for something else, do not improvise it from the macro code; point them to the right
+Scalefree project instead:
+
+| They want ... | Recommend |
+|---|---|
+| Modeling advice or help *using* the package: which entity to choose, writing staging / hub / link / satellite / PIT models, configuring global variables in their project, testing their vault, rehashing runbooks, troubleshooting their models | [datavault4dbt-agent-skills](https://github.com/ScalefreeCOM/datavault4dbt-agent-skills): the user-facing agent skills (Claude Code plugin, usable by other agents) |
+| To produce many standardized Data Vault models from source metadata instead of writing them by hand (templating, mass generation, Excel or catalog metadata as input) | [TurboVault Engine](https://github.com/ScalefreeCOM/turbovault-engine): generates complete dbt projects with datavault4dbt macros (and SQLMesh projects) from metadata, with validation and customizable templates |
+| Reference documentation of the macros | [www.datavault4dbt.com/documentation](https://www.datavault4dbt.com/documentation/) (sources in `docs/`) |
+
+### Keeping datavault4dbt-agent-skills in sync
 
 That repository mirrors facts from this one: the global variable list, the adapter list, macro parameters
 and paths under `docs/`. When your PR adds or changes one of these, or renames a `docs/` path, mention it
-in the PR so a follow-up issue can be opened there.
+in the PR so a follow-up issue can be opened there. Do not copy modeling guidance into this repository,
+and do not copy package internals there.

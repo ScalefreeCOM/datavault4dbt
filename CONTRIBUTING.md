@@ -66,9 +66,11 @@ your own tests (adapter, versions, before/after) in the PR.
 
 [AGENTS.md](AGENTS.md) is picked up automatically by most coding agents (Claude Code via
 [CLAUDE.md](CLAUDE.md)). Task workflows for contributors, such as adding a macro parameter, validating a
-change or opening a PR, live in [`.claude/skills/`](.claude/skills/). For help with *using*
-datavault4dbt in your own dbt project, use the
-[datavault4dbt agent skills](https://github.com/ScalefreeCOM/datavault4dbt-agent-skills) instead.
+change or opening a PR, live in [`.claude/skills/`](.claude/skills/). These skills are purely technical.
+For help with *using* datavault4dbt and modeling in your own dbt project, use the
+[datavault4dbt agent skills](https://github.com/ScalefreeCOM/datavault4dbt-agent-skills) instead; to
+generate many standardized Data Vault models from metadata, have a look at
+[TurboVault Engine](https://github.com/ScalefreeCOM/turbovault-engine).
 
 Whether a human or an agent wrote it: you are responsible for the change, and the PR must only report
 tests that were actually run.
