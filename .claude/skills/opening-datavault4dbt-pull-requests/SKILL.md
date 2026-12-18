@@ -36,9 +36,10 @@ is what reviewers ask about, or what led to follow-up PRs and closed PRs.
 8. **One focused change**, branched from current `main`. Unrelated commits, scope that grows during
    review, or a second PR for the same problem lead to closed PRs.
 
-Every sentence of the description should let the reviewer verify something or warn them about
-something. Reviewers and Copilot read long descriptions, so a claim that does not match the diff costs a
-review round. Leave out narrative and repeated summaries.
+**Be precise and to the point**, in the description, in commit messages and in every review reply.
+Every sentence should let the reviewer verify something or warn them about something: short sentences,
+concrete file and adapter names, no filler, no narrative, no repeated summaries. Reviewers and Copilot
+read long descriptions, so a claim that does not match the diff costs a review round.
 
 ## 1. Before you push
 
@@ -100,7 +101,8 @@ drafts in this repository do not get reviewed. Tell the user the PR URL.
 
 ## 5. Review comments and CI
 
-- Draft a reply for every comment and post it in its thread once the user agrees:
+- Draft a short reply for every comment (one or two sentences) and post it in its thread once the user
+  agrees:
   - "Valid, fixed in `<short sha>`: <what changed>." or
   - "Not changing: <evidence>, e.g. pre-existing on `main`, out of scope, see <run>."
 - Copilot often repeats one finding for every adapter file: answer once, say it applies to all affected

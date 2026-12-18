@@ -7,7 +7,8 @@ ask for. Do not reformat existing lines that you do not otherwise change.
 
 - Whitespace control on control statements: `{%- set x = ... -%}`, `{%- if ... -%}`,
   `{%- macro name(...) -%}` / `{%- endmacro -%}`.
-- Comments: `{# ... #}`, never `--` or `/* */` (those end up in compiled SQL).
+- Comments: `{# ... #}`, never `--` or `/* */` (those end up in compiled SQL). Keep them short and say
+  why, not what the code already shows.
 - Return values: `{{ return(value) }}`. Return dicts and lists as JSON strings (`| tojson`) and parse them
   with `fromjson(...)` in the caller.
 - Mutable state inside loops: `{%- set ns = namespace(last_cte='', ...) -%}`.

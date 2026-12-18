@@ -153,6 +153,7 @@ Details: skill `validating-datavault4dbt-changes`.
   `fix(postgres): cast ghost record ldts to the default timestamp type`. Types `feat`, `fix`, `docs`,
   `refactor`, `chore`; scope is the adapter or the area. A single-commit PR uses the commit subject as
   squash title, so it follows the same rule.
+- Keep PR descriptions, commit messages and review replies precise and to the point.
 - Fill the PR template, open the PR ready for review (drafts are not reviewed here), answer every review
   comment inline (after the user agrees), and keep the description in sync with the final diff.
 - Details: skill `opening-datavault4dbt-pull-requests`.
