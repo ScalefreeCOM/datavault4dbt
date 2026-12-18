@@ -1,8 +1,8 @@
 # Description
 
-Please include a summary of the changes and the related issue and context.
+Please include a summary of the changes, the root cause and the affected adapters.
 
-Fixes #(issue)
+Fixes #
 
 ## Type of change
 
@@ -16,6 +16,7 @@ Please delete options that are not relevant.
 # How Has This Been Tested?
 
 Please describe the tests that you ran to verify your changes. Provide instructions so we can reproduce.
+Maintainers start the test run on all adapters with the `testing` label; ask for it in the PR.
 
 - [ ] Tests you ran
 
@@ -27,5 +28,6 @@ Please describe the tests that you ran to verify your changes. Provide instructi
 # Checklist:
 
 - [ ] I have performed a self-review of my code
+- [ ] I have applied the change to all adapters with the same logic, or explained why not
 - [ ] I have commented my code, particularly in hard-to-understand areas
-- [ ] I have made corresponding changes to the documentation or included information that needs updates (e.g. in the Wiki)
+- [ ] I have made corresponding changes to the documentation or included information that needs updates (`docs/`, macro `.yml` / `.md`)
