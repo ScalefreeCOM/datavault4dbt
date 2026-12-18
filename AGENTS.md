@@ -109,7 +109,7 @@ adapter fallback): `databricks` ↔ `fabricspark`; `fabric` ↔ `sqlserver` ↔ 
 - **Some variables are read in code but not declared in `dbt_project.yml`** (for example
   `datavault4dbt.clocktick_step_size`, `datavault4dbt.set_casing`). Always pass a default to `var()`.
 - **`dbt_project.yml` `version:`** is not read by dbt Hub (it uses git tags). It must exist for dbt <= 1.4
-  and is updated at release time, not in feature PRs.
+  and is never changed in feature PRs; maintainers handle it at release time.
 
 ## Where to change what
 
@@ -177,7 +177,6 @@ natively. If your tool does not, **read the matching file before you start the t
 | review a PR or diff | `.claude/skills/reviewing-datavault4dbt-changes/SKILL.md` |
 | investigate a bug report / GitHub issue | `.claude/skills/triaging-datavault4dbt-issues/SKILL.md` |
 | edit anything under `docs/` | `.claude/skills/updating-datavault4dbt-docs/SKILL.md` |
-| prepare a release (maintainers) | `.claude/skills/releasing-datavault4dbt/SKILL.md` |
 
 ## Related repository: datavault4dbt-agent-skills
 
