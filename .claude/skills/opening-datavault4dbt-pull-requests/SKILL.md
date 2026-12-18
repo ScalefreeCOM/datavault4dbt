@@ -75,7 +75,7 @@ Scope: the adapter (`postgres`, `fabric/sqlserver`) or the area (`stage`, `hash`
 
 ## 3. Description, scaled to the change
 
-Use `.github/pull_request_template.md`; delete the comments and the sections that do not apply.
+Fill `.github/pull_request_template.md` with this content and delete the options that do not apply.
 
 | Kind of PR | Minimum content |
 |---|---|

@@ -1,50 +1,33 @@
-<!--
-PR title: type(scope): summary, for example "fix(postgres): cast ghost record ldts to the default timestamp type".
-PRs are squash-merged, so the title becomes the commit message and the line in the release notes.
-With a single commit, its subject becomes the squash title: give it the same format.
-Docs-only PRs: a good title and one or two sentences in "Description" are enough, delete the rest.
-Delete these comments and sections that do not apply, and keep the description in sync with the final diff.
--->
+# Description
 
-## Description
-
-<!-- Problem: what fails, with the exact error or wrong output, and on which adapters.
-     Root cause: where in the code and why.
-     Change: what this PR does. -->
+Please include a summary of the changes, the root cause and the affected adapters.
 
 Fixes #
 
-<!-- Related PRs or issues, and anything noticed but deliberately left out of scope. -->
+## Type of change
 
-### Changes per adapter
+Please delete options that are not relevant.
 
-<!-- Only when more than one adapter is affected; delete for single-adapter changes.
-     List unchanged adapters and why they are unaffected. -->
+- [ ] Bug fix (non-breaking change which fixes an issue)
+- [ ] New feature (non-breaking change which adds functionality)
+- [ ] Breaking change (fix or feature that would cause existing functionality to not work as expected)
+- [ ] This change requires a documentation update
 
-| Adapter | Change |
-|---------|--------|
-|         |        |
+# How Has This Been Tested?
 
-### Compatibility
+Please describe the tests that you ran to verify your changes. Provide instructions so we can reproduce.
+Maintainers start the test run on all adapters with the `testing` label; ask for it in the PR.
 
-- [ ] With default settings, existing models compile to the same SQL as before
-- [ ] Breaking change: <!-- what changes for existing users and what they have to do -->
+- [ ] Tests you ran
 
-## How has this been tested?
+**Test Configuration**:
+* datavault4dbt-Version:
+* dbt-Version: _cloud/core, version number_
+* dbt-adapter-Version:
 
-<!-- What did you check: diff review, `dbt parse`, compile/build on which adapter, with which result
-     (for example before/after error and PASS counts)? Name what you did not verify.
-     The full run on all adapters is started by a maintainer with the `testing` label: ask for it here. -->
+# Checklist:
 
-- datavault4dbt version: <!-- main @ <sha> + this PR -->
-- dbt version: <!-- Core or Fusion, version -->
-- Adapters and versions:
-- Regression case or companion change outside this repository needed: <!-- yes / no / unsure -->
-
-## Checklist
-
-- [ ] All adapters with the same logic are changed, or the PR explains why not
-- [ ] Macro signature, adapter implementations, premium package call and macro `.yml` arguments match
-- [ ] Docs updated: `docs/` page, macro `.md` / `.yml`, "Available from vX.Y.Z" for new options
-- [ ] New global variables are in `dbt_project.yml` (adapter-keyed ones with a key for every adapter that reads them) and on the global variables page
-- [ ] No client data, credentials or links to private resources
+- [ ] I have performed a self-review of my code
+- [ ] I have applied the change to all adapters with the same logic, or explained why not
+- [ ] I have commented my code, particularly in hard-to-understand areas
+- [ ] I have made corresponding changes to the documentation or included information that needs updates (`docs/`, macro `.yml` / `.md`)
