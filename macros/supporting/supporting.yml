@@ -95,7 +95,9 @@ macros:
   - name: first_day_of_week
     description: >
       Returns the configured first day of the week as an integer. Reads the global variable
-      'datavault4dbt.first_day_of_week'. Default value is 1 (Monday). Dispatches per adapter.
+      'datavault4dbt.first_day_of_week'. When it is not set for the current adapter, the default
+      is 2 (Monday) on BigQuery, Synapse, Fabric, Oracle and SQL Server, and 1 on every other
+      adapter. Dispatches per adapter.
 
   - name: default__first_day_of_week
     description: Default implementation of first_day_of_week. No arguments.
