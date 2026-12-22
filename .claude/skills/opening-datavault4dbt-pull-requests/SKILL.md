@@ -12,7 +12,9 @@ The repository only squash-merges. **The PR title becomes the commit on `main` a
 release notes**, and its type decides the release-notes section (features vs. fixes & docs). The
 description is the only record of why the change was made.
 
-Ask the user before you push or open the PR. Never push to `main`, merge, add labels or dismiss reviews.
+Ask the user before you push or open the PR. A request to push or open the PR is the approval. It also
+covers later pushes and description updates to that PR; show comments and review replies to the user
+first. Never push to `main`, merge, add labels or dismiss reviews.
 
 ## What reviewers here look for
 

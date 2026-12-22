@@ -9,7 +9,7 @@ metadata:
 # Triaging an issue
 
 Goal: a short, verified diagnosis — where the bug is, which adapters are affected, how to reproduce it,
-and what the fix scope is. Do not start coding before the diagnosis is confirmed.
+and what the fix scope is. Finish the diagnosis before you change code.
 
 ## 1. Read the report
 
@@ -74,4 +74,4 @@ git blame -L <start>,<end> macros/tables/<adapter>/<macro>.sql
 - Proposed fix and scope (which files, which adapters), any compatibility impact.
 - A workaround for users until a release, if there is one.
 
-Then continue with `changing-datavault4dbt-macros` if the user wants the fix.
+If the user asked for the fix, continue with `changing-datavault4dbt-macros`; otherwise offer it.

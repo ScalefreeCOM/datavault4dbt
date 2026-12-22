@@ -31,7 +31,9 @@ dbt compile -s <model>                      # only with a connection: diff targe
 - **Always:** change every adapter with the same logic; validate before a commit; report only tests you
   actually ran and list unverified adapters as unverified.
 - **Ask first:** pushing, opening or updating a PR, commenting on GitHub, changing a default or anything
-  else that breaks existing projects, renaming paths under `docs/`.
+  else that breaks existing projects, renaming paths under `docs/`. A request to push or open the PR is
+  the approval. It also covers later pushes and description updates to that PR; show comments and review
+  replies to the user first.
 - **Never:** push to `main`, merge, add labels, read or print credential files (`profiles.yml`, `.env`),
   reference private repositories or trackers, give Data Vault modeling advice (see "Out of scope here").
 

@@ -8,8 +8,8 @@ metadata:
 
 # Reviewing a change
 
-The checks below are the review comments maintainers have written most often. Report only verified
-findings; quote file and line.
+The checks below are the review comments maintainers have written most often. Mark each finding
+as verified or as a suspicion, and say what would confirm it; quote file and line.
 
 ## 1. Get the change
 

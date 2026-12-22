@@ -57,7 +57,7 @@ on `default__` (write down why).
 
 ## 6. Verify
 
-- The inventory from step 2 is fully covered, every adapter-keyed dict the new adapter needs has its key,
+- The inventory from step 2 is fully covered, every adapter-keyed dict has a key for the new adapter,
   and `dbt parse` passes.
 - Build a dbt project with models for every entity on the new adapter: full refresh, then an incremental
   run, both with default variables. Report PASS/ERROR counts and adapter versions in the PR.

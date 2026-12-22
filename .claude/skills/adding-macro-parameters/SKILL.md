@@ -8,7 +8,7 @@ metadata:
 
 # Adding a macro parameter
 
-A parameter touches up to seven places. Missing one is the most frequent reason for change requests and
+A parameter touches up to nine places. Missing one is the most frequent reason for change requests and
 follow-up PRs (a forgotten `.yml` entry or docs row is typical). Work through the list in order and tick
 each item.
 
