@@ -2,3 +2,10 @@
 * text=auto eol=lf
 
 *.avif binary
+
+# Contributor tooling for coding agents: keep it out of the release archives that dbt Hub installs,
+# so it never lands in dbt_packages/ of package users
+AGENTS.md export-ignore
+CLAUDE.md export-ignore
+.claude export-ignore
+.agents export-ignore
