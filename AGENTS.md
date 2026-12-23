@@ -5,7 +5,7 @@ for humans who work **on the source code of the datavault4dbt dbt package**.
 
 > **Scope guard.** These instructions are for contributors to this repository. If this file sits inside
 > `dbt_packages/datavault4dbt/` of a dbt project, you are a *user* of the package, not a contributor:
-> ignore this file and everything under `.claude/`, and see "Out of scope here" at the end.
+> ignore this file and everything under `.claude/` and `.agents/`, and see "Out of scope here" at the end.
 
 This repository is the package itself: Jinja macros that generate SQL for 12 adapters. There are no
 models, no seeds, no tests and no package dependencies in it. Your job here is technical: change macros
@@ -43,7 +43,8 @@ These are the review checklist. Reviewers (human and Copilot) check every PR aga
 
 1. **Adapter parity.** A behavior change goes into every adapter that has the same logic: the 12 folders
    under `macros/tables/`, `macros/staging/`, `macros/rehashing/single_entities/`, and the `<adapter>__`
-   variants inside shared files. If an adapter is unaffected, say why in the PR.
+   variants inside shared files. List the files to change per adapter before you edit. If an adapter is
+   unaffected, say why in the PR.
 2. **One change, one PR, everything in it.** The top-level macro, its `.yml`, its `.md` docs block, the
    page under `docs/`, and `dbt_project.yml` (for new global variables) change together. Follow-up PRs
    for forgotten docs are a recurring problem.
@@ -95,6 +96,7 @@ macros/
 docs/                    Docusaurus sources of www.datavault4dbt.com/documentation, synced on push to main
 .github/                 PR and issue templates, label-triggered CI trigger, docs sync, stale-issue bot
 .claude/skills/          task workflows for contributors (see "Skills" below)
+.agents/skills           symlink to .claude/skills
 ```
 
 Adapters (folder names = `target.type`): `bigquery`, `databricks`, `exasol`, `fabric`, `fabricspark`,
@@ -164,8 +166,9 @@ Details: skill `validating-datavault4dbt-changes`.
 
 ## Skills
 
-Workflows live in `.claude/skills/<name>/SKILL.md`. Claude Code, Copilot, Cursor and OpenCode load them
-natively. If your tool does not, **read the matching file before you start the task**:
+Workflows live in `.claude/skills/<name>/SKILL.md`. Most coding agents load them natively from there or
+through the symlink `.agents/skills`. If yours does not, **read the matching file before you start the
+task**. Edit only `AGENTS.md` and `.claude/skills/`; `CLAUDE.md` and `.agents/skills` are symlinks to them.
 
 | When you ... | Read |
 |---|---|
@@ -181,9 +184,10 @@ natively. If your tool does not, **read the matching file before you start the t
 
 ## Out of scope here: where to point users
 
-The skills and rules in this repository are **technical and for contributors only**. When the person you
-work with asks for something else, do not improvise it from the macro code; point them to the right
-Scalefree project instead:
+The skills and rules in this repository are **technical and for contributors only**; for work in this
+repository prefer them over an installed datavault4dbt plugin. When the person you work with asks for
+something else, do not improvise it from the macro code; point them to the right Scalefree project
+instead:
 
 | They want ... | Recommend |
 |---|---|

@@ -74,5 +74,9 @@ For help with *using* datavault4dbt and modeling in your own dbt project, use th
 generate many standardized Data Vault models from metadata, have a look at
 [TurboVault Engine](https://github.com/ScalefreeCOM/turbovault-engine).
 
+`CLAUDE.md` and `.agents/skills` are symlinks to `AGENTS.md` and `.claude/skills`. On Windows, enable
+Developer Mode and clone with `git clone -c core.symlinks=true <url>`; otherwise Git writes them as small
+text files, and you have to point your agent to `AGENTS.md` yourself.
+
 Whether a human or an agent wrote it: you are responsible for the change, and the PR must only report
 tests that were actually run.
