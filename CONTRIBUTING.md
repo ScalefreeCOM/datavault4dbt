@@ -50,7 +50,7 @@ humans alike; please read its "Golden rules" before your first PR.
 6. **Validate** before you push: run `dbt parse` in a dbt project that installs your clone via
    `packages.yml` -> `- local: <path>` (no database connection needed). If you have access to an adapter,
    also compile or build a small model there and compare the SQL with `main`. The checklist in
-   [`.claude/skills/validating-datavault4dbt-changes/SKILL.md`](.claude/skills/validating-datavault4dbt-changes/SKILL.md)
+   [`.agents/skills/validating-datavault4dbt-changes/SKILL.md`](.agents/skills/validating-datavault4dbt-changes/SKILL.md)
    lists what reviewers look at.
 7. **Open the PR** with a title in the form `type(scope): summary`, for example
    `fix(postgres): cast ghost record ldts to the default timestamp type`. PRs are squash-merged, so the
@@ -68,15 +68,15 @@ compile or build on which adapter and version) in the PR.
 
 [AGENTS.md](AGENTS.md) is picked up automatically by most coding agents (Claude Code via
 [CLAUDE.md](CLAUDE.md)). Task workflows for contributors, such as adding a macro parameter, validating a
-change or opening a PR, live in [`.claude/skills/`](.claude/skills/). These skills are purely technical.
+change or opening a PR, live in [`.agents/skills/`](.agents/skills/). These skills are purely technical.
 For help with *using* datavault4dbt and modeling in your own dbt project, use the
 [datavault4dbt agent skills](https://github.com/ScalefreeCOM/datavault4dbt-agent-skills) instead; to
 generate many standardized Data Vault models from metadata, have a look at
 [TurboVault Engine](https://github.com/ScalefreeCOM/turbovault-engine).
 
-`CLAUDE.md` and `.agents/skills` are symlinks to `AGENTS.md` and `.claude/skills`. On Windows, enable
+`CLAUDE.md` and `.claude/skills` are symlinks to `AGENTS.md` and `.agents/skills`. On Windows, enable
 Developer Mode and clone with `git clone -c core.symlinks=true <url>`; otherwise Git writes them as small
-text files, and you have to point your agent to `AGENTS.md` yourself.
+text files, and you have to point Claude Code to `AGENTS.md` yourself.
 
 Whether a human or an agent wrote it: you are responsible for the change, and the PR must only report
 tests that were actually run.

@@ -95,8 +95,8 @@ macros/
   rehashing/             rehash_all_rdv_entities -> multiple_entities/ -> single_entities/<adapter>/ (+ internal_overwrites/)
 docs/                    Docusaurus sources of www.datavault4dbt.com/documentation, synced on push to main
 .github/                 PR and issue templates, label-triggered CI trigger, docs sync, stale-issue bot
-.claude/skills/          task workflows for contributors (see "Skills" below)
-.agents/skills           symlink to .claude/skills
+.agents/skills/          task workflows for contributors (see "Skills" below)
+CLAUDE.md, .claude/skills   symlinks to AGENTS.md and .agents/skills for Claude Code
 ```
 
 Adapters (folder names = `target.type`): `bigquery`, `databricks`, `exasol`, `fabric`, `fabricspark`,
@@ -166,21 +166,21 @@ Details: skill `validating-datavault4dbt-changes`.
 
 ## Skills
 
-Workflows live in `.claude/skills/<name>/SKILL.md`. Most coding agents load them natively from there or
-through the symlink `.agents/skills`. If yours does not, **read the matching file before you start the
-task**. Edit only `AGENTS.md` and `.claude/skills/`; `CLAUDE.md` and `.agents/skills` are symlinks to them.
+Workflows live in `.agents/skills/<name>/SKILL.md`. Most coding agents load them natively from there or
+through the symlink `.claude/skills`. If yours does not, **read the matching file before you start the
+task**. Edit only `AGENTS.md` and `.agents/skills/`; `CLAUDE.md` and `.claude/skills` are symlinks to them.
 
 | When you ... | Read |
 |---|---|
-| fix or change any macro | `.claude/skills/changing-datavault4dbt-macros/SKILL.md` |
-| add or change a macro parameter | `.claude/skills/adding-macro-parameters/SKILL.md` |
-| add a `datavault4dbt.*` global variable | `.claude/skills/adding-global-variables/SKILL.md` |
-| add support for a new adapter | `.claude/skills/adding-adapter-support/SKILL.md` |
-| are about to commit or open a PR | `.claude/skills/validating-datavault4dbt-changes/SKILL.md` |
-| open a pull request or answer review comments | `.claude/skills/opening-datavault4dbt-pull-requests/SKILL.md` |
-| review a PR or diff | `.claude/skills/reviewing-datavault4dbt-changes/SKILL.md` |
-| investigate a bug report / GitHub issue | `.claude/skills/triaging-datavault4dbt-issues/SKILL.md` |
-| edit anything under `docs/` | `.claude/skills/updating-datavault4dbt-docs/SKILL.md` |
+| fix or change any macro | `.agents/skills/changing-datavault4dbt-macros/SKILL.md` |
+| add or change a macro parameter | `.agents/skills/adding-macro-parameters/SKILL.md` |
+| add a `datavault4dbt.*` global variable | `.agents/skills/adding-global-variables/SKILL.md` |
+| add support for a new adapter | `.agents/skills/adding-adapter-support/SKILL.md` |
+| are about to commit or open a PR | `.agents/skills/validating-datavault4dbt-changes/SKILL.md` |
+| open a pull request or answer review comments | `.agents/skills/opening-datavault4dbt-pull-requests/SKILL.md` |
+| review a PR or diff | `.agents/skills/reviewing-datavault4dbt-changes/SKILL.md` |
+| investigate a bug report / GitHub issue | `.agents/skills/triaging-datavault4dbt-issues/SKILL.md` |
+| edit anything under `docs/` | `.agents/skills/updating-datavault4dbt-docs/SKILL.md` |
 
 ## Out of scope here: where to point users
 
