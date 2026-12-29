@@ -1,0 +1,79 @@
+version: 2
+
+macros:
+  - name: eff_sat_combined
+    description: '{{ doc("eff_sat_combined") }}'
+    arguments:
+      - name: yaml_metadata
+        type: string
+        description: >
+          Optional. A YAML-formatted string that defines all parameters in a single block instead
+          of specifying each one directly in the macro call.
+      - name: source_models
+        type: list[string]
+        description: >
+          Names of the effectivity satellites (eff_sat_v0) to combine. At least two. All of them need to use the
+          same column names.
+      - name: tracked_hashkey
+        type: string
+        description: >
+          Name of the tracked hashkey column.
+      - name: src_ldts
+        type: string
+        description: >
+          Name of the loaddate column in the source models. Optional.
+      - name: src_rsrc
+        type: string
+        description: >
+          Name of the record source column in the source models. Optional.
+      - name: is_active_alias
+        type: string
+        description: >
+          Name of the active flag column in the source models and in the result. Optional.
+      - name: inactive_when
+        type: string
+        description: >
+          'all' (default): inactive only while all sources have the hashkey inactive.
+          'any': inactive as soon as any source has the hashkey inactive.
+      - name: lookback_days
+        type: integer
+        description: >
+          Only for incremental models. Number of days a source may be loaded late. Optional, defaults to 7.
+
+  - name: snowflake__eff_sat_combined
+    description: Snowflake-specific implementation of eff_sat_combined. Accepts the same arguments as the parent eff_sat_combined macro.
+
+  - name: databricks__eff_sat_combined
+    description: Databricks-specific implementation of eff_sat_combined. Accepts the same arguments as the parent eff_sat_combined macro.
+
+  - name: fabricspark__eff_sat_combined
+    description: Fabric Spark-specific implementation of eff_sat_combined. Accepts the same arguments as the parent eff_sat_combined macro.
+
+  - name: exasol__eff_sat_combined
+    description: Exasol-specific implementation of eff_sat_combined. Accepts the same arguments as the parent eff_sat_combined macro.
+
+  - name: fabric__eff_sat_combined
+    description: Microsoft Fabric-specific implementation of eff_sat_combined. Accepts the same arguments as the parent eff_sat_combined macro.
+
+  - name: oracle__eff_sat_combined
+    description: Oracle-specific implementation of eff_sat_combined. Accepts the same arguments as the parent eff_sat_combined macro.
+
+  - name: postgres__eff_sat_combined
+    description: PostgreSQL-specific implementation of eff_sat_combined. Accepts the same arguments as the parent eff_sat_combined macro.
+
+  - name: redshift__eff_sat_combined
+    description: Amazon Redshift-specific implementation of eff_sat_combined. Accepts the same arguments as the parent eff_sat_combined macro.
+
+  - name: sqlserver__eff_sat_combined
+    description: SQL Server-specific implementation of eff_sat_combined. Accepts the same arguments as the parent eff_sat_combined macro.
+
+  - name: synapse__eff_sat_combined
+    description: Azure Synapse Analytics-specific implementation of eff_sat_combined. Accepts the same arguments as the parent eff_sat_combined macro.
+
+  - name: trino__eff_sat_combined
+    description: Trino-specific implementation of eff_sat_combined. Accepts the same arguments as the parent eff_sat_combined macro.
+
+  - name: default__eff_sat_combined
+    description: >
+      Default implementation of eff_sat_combined, co-located in the BigQuery adapter folder as BigQuery uses this fallback
+      via adapter.dispatch(). Accepts the same arguments as the parent eff_sat_combined macro.
