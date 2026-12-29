@@ -10,6 +10,31 @@
 {%- set beginning_of_all_times = datavault4dbt.string_to_timestamp(timestamp_format, datavault4dbt.beginning_of_all_times()) -%}
 {%- set end_of_all_times = datavault4dbt.string_to_timestamp(timestamp_format, datavault4dbt.end_of_all_times()) -%}
 
+{#
+    The high water mark is queried upfront and used as a literal value. This is required for a correct result:
+    the strategy delete+insert reads this query from a temporary view and evaluates it a second time for the insert.
+    A subquery on the target would then return a lower high water mark, because rows are already deleted, and
+    hashkeys that were not deleted would be inserted again.
+
+    The high water mark is moved back by lookback_days, to catch sources that are loaded late.
+#}
+{%- set ns = namespace(hwm_ldts=none, use_subquery_hwm=false) -%}
+{%- if execute and is_incremental() -%}
+    {%- if this is none -%}
+        {{ exceptions.raise_compiler_error("datavault4dbt: `this` is not available. If this is a unit test on an incremental model, add the model itself as a `given` input so dbt can populate `this`.") }}
+    {%- elif this is string -%}
+        {%- set ns.use_subquery_hwm = true -%}
+    {%- else -%}
+        {%- set hwm_query -%}
+            SELECT CAST(COALESCE(MAX({{ ldts }}) - INTERVAL '{{ lookback_days }}' DAY, {{ beginning_of_all_times }}) AS STRING)
+            FROM {{ this }}
+            WHERE {{ ldts }} > {{ beginning_of_all_times }}
+                AND {{ ldts }} < {{ end_of_all_times }}
+        {%- endset -%}
+        {%- set ns.hwm_ldts = run_query(hwm_query).columns[0].values()[0] -%}
+    {%- endif -%}
+{%- endif -%}
+
 {{ datavault4dbt.prepend_generated_by() }}
 
 WITH
@@ -19,10 +44,10 @@ WITH
     Incremental runs: only hashkeys with new rows in any source are processed, but their timeline is
     recalculated completely. The strategy delete+insert then replaces all their rows in the target.
 
-    The high water mark is moved back by lookback_days, to catch sources that are loaded late.
     The comparison is >=, because another source can deliver the same ldts in a later run.
 #}
 {% if is_incremental() %}
+{% if ns.use_subquery_hwm %}
 high_water_mark AS (
 
     SELECT
@@ -32,12 +57,17 @@ high_water_mark AS (
         AND {{ ldts }} < {{ end_of_all_times }}
 
 ),
+{% endif %}
 
 affected_hashkeys AS (
     {% for source_model in source_models %}
     SELECT {{ hk }}
     FROM {{ ref(source_model) }}
+    {%- if ns.use_subquery_hwm %}
     WHERE {{ ldts }} >= (SELECT hwm_ldts FROM high_water_mark)
+    {%- else %}
+    WHERE {{ ldts }} >= CAST('{{ ns.hwm_ldts }}' AS TIMESTAMP)
+    {%- endif %}
     {% if not loop.last %}
     UNION
     {% endif %}
